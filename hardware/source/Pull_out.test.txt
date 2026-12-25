@@ -10,10 +10,10 @@
  ],
  "partMaterial": "ASA",
  "madeFor": {
-  "loads": "source=d1smj7622166136261;axis=z;parts=106di,1,0 5gjkq,1,1 acm94,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 ojxsz,1,1 rvfg0,1,1 st2mn,1,0 stak5,1,0 uojy0,5,0;5gjkq:contact=-37,37,-37,37 -55.1,0,-55.1,-9.4 -64,0,-6.6,0;ojxsz:contact=-37,37,-37,37 -55.1,0,-55.1,-8.9 -64,0,-9.6,0;rvfg0:contact=-37,37,-34.3,34.3 -55.1,0,-54.5,-13.1 -64,0,0,0;shelf.tilt @ shelf.tilt:deg1:10 @ shelf.tilt=10;shelf.gap @ shelf.gap:mm1:9 @ shelf.gap=9;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;5gjkq:layout=3400,0,0,-35.1,14.8,74,55.1,64;#=wxzdh5",
+  "loads": "source=dra38942166136261;axis=z;parts=106di,1,0 5gjkq,1,1 acm94,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 ojxsz,1,1 rvfg0,1,1 st2mn,1,0 stak5,1,0 uojy0,5,0;5gjkq:contact=-37,37,-37,37 -55.1,0,-55.1,-9.4 -64,0,-6.6,0;ojxsz:contact=-37,37,-37,37 -55.1,0,-55.1,-8.9 -64,0,-9.6,0;rvfg0:contact=-37,37,-34.3,34.3 -55.1,0,-54.5,-13.1 -64,0,0,0;shelf.tilt @ shelf.tilt:deg1:10 @ shelf.tilt=10;shelf.gap @ shelf.gap:mm1:9 @ shelf.gap=9;hood.top @ hood.top:mm1:41.4 @ hood.top=41.4;5gjkq:layout=3400,0,0,-35.4,16.3,74,55.1,64;#=117apnm",
   "strength": "formed=",
-  "answer": "source=d1smj7622166136261;axis=z;solid=3898708581;strength=2206768620;up=[0,0,1];asked=1247656434;seconds=21",
-  "edges": "102zzpv=x 0~0 -16.4~16.4 middle min0:-5 max0:5,y -38.2~-38.2 -48.65~-13.04 near min0:-36.44 min:-48.65,z 31.9~31.9 -16.16~-2.54 near max:-2.54 max:-2.54|lead_hole hole [0,-0.17,0.98] from [-5,-36.44,-15.29] to [5,-25.03,-4.69] 0t7z-lpm3-233-@00yu"
+  "answer": "source=dra38942166136261;axis=z;solid=3898708581;strength=3573874167;up=[0,0,1];asked=2379804086;seconds=16",
+  "edges": "13j822h=x 0~0 -16.4~16.4 middle min0:-5 max0:5,y -38.72~-38.72 -48.65~-13.04 near min0:-36.44 min:-48.65,z 34.85~34.85 -16.16~-2.54 near max:-2.54 max:-2.54|lead_hole hole [0,-0.17,0.98] from [-5,-36.44,-15.29] to [5,-25.03,-4.69] 0t7z-lpm3-233-@00yu"
  },
  "partBox": [
   [-37,-55.15,-64],
@@ -65,7 +65,7 @@
     "mount hole [0,0.17,-0.98] from [13.6,-48.65,-16.16] to [16.4,-44.55,-8.09] 0t7z-em1k-205-0ce7-vj8f-@6ze5",
     "mount hole [0,0.17,-0.98] from [13.6,-17.14,-10.6] to [16.4,-13.04,-2.54] 0t7z-f6c8-205-zw98-hx82-@14yg"
    ],
-   "through": [0,"-38.2 mm","31.9 mm"],
+   "through": [0,"-38.72 mm","34.85 mm"],
    "force": [0,"-100 N",0],
    "supports": false
   }

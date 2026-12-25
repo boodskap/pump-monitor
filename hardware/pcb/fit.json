@@ -1,0 +1,36 @@
+{
+ "case": "case.step",
+ "z": 19.85,
+ "ignore": [
+  "Controller and LoRa radio",
+  "Clamp board"
+ ],
+ "add": [
+  {
+   "name": "Tray screw head",
+   "box": [
+    5,
+    5,
+    2.1
+   ],
+   "at": [
+    31,
+    15.5,
+    17.35
+   ]
+  },
+  {
+   "name": "Tray screw head",
+   "box": [
+    5,
+    5,
+    2.1
+   ],
+   "at": [
+    31,
+    -15.5,
+    17.35
+   ]
+  }
+ ]
+}

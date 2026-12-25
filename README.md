@@ -15,7 +15,7 @@ A small solar monitor for a home water pump that you can print and build yoursel
 - **Running dry.** You teach it the pump's normal current once. When the current stays well below that, it warns, usually within a minute.
 - **Left on.** It warns when the pump runs longer than you allow, 60 minutes at first.
 - **Started and stopped.** It looks at the current every 10 seconds and reports a change at once.
-- **Runs on sunlight.** A 68 × 37 mm solar panel on top charges a 500 mAh lithium battery inside. The unit is about 74 × 46 mm and 50 mm high, on a wall shelf that tilts the panel to shed rain.
+- **Runs on sunlight.** A 68 × 37 mm solar panel on top charges a 500 mAh lithium battery inside. The unit is about 74 × 46 mm and 53 mm high, on a wall shelf that tilts the panel to shed rain.
 - **Two ways to report.** It uses a LoRaWAN gateway or the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass its reports on to [Boodskap](https://boodskap.io), an IoT platform. You can switch later without opening it.
 
 It only watches. It **does not switch the pump off**, and it does not replace a dry-run preventer, an overload relay or a fuse.
@@ -32,7 +32,7 @@ flowchart LR
 
 ## Contents
 
-[Mains safety](#mains-safety) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions)
+[Mains safety](#mains-safety) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions)
 
 ## Mains safety
 
@@ -56,7 +56,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,460** in parts, plus about ₹470 for the case and assembly materials, before delivery and the electrician. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) serves many sensors and is bought once. These are Indian shop prices with GST, seen in December 2026, so check them before you order.
+About **₹2,460** in parts, plus about ₹485 for the case and assembly materials, before delivery and the electrician. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) serves many sensors and is bought once. These are Indian shop prices with GST, seen in December 2026, so check them before you order.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -70,8 +70,8 @@ About **₹2,460** in parts, plus about ₹470 for the case and assembly materia
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
 | 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
 | Prototype board 30 × 25 mm, 2-pin screw terminal, 470 kΩ (2), 10 kΩ, 1 µF ceramic capacitor | | 40 (est.) |
-| **Case and assembly** | | **470 (est.)** |
-| ASA filament, about 120 g | | 130 |
+| **Case and assembly** | | **485 (est.)** |
+| ASA filament, about 135 g | | 145 |
 | M2.5 screws: 14 mm pan head (3, tray), 10 mm pan head (4, hood), 14 mm countersunk with a hex socket (4, shelf), 12 mm countersunk with nuts (4) | | 90 |
 | Neutral-cure silicone, cable ties, insulating sleeve, thin wire, wall plugs and screws | | 250 |
 
@@ -83,18 +83,20 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 |---|---|---|
 | `base`, `hood`, `tray`, `sunshade`, `wire_sleeve` | 1 each | The housing, shared with our other sensors |
 | `spacer_print_4` | 4 | Air gap under the sunshade, print solid |
-| `wall_shelf` | 1 | Holds the unit on a wall, with the panel facing the sky. Print it at 40% infill |
-| `flat_bracket_optional` | 1 | In place of the shelf, screwed to a flat surface. It is 8 mm thick, so fix the unit to it with four M2.5 × 14 mm countersunk screws |
+| `wall_shelf` | 1 | Holds the unit on a wall, with the panel facing the sky. **6 walls, 50% infill** |
+| `flat_bracket_optional` | 1 | In place of the shelf, screwed to a flat surface. It is 8 mm thick, so fix the unit to it with four M2.5 × 14 mm countersunk screws. **6 walls, 50% infill** |
 
-Use ASA, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30 to 40% infill.
+Use ASA, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30 to 40% infill. The shelf and the flat bracket carry the whole unit, so give them 6 walls and 50%.
 
-**Strength is only simulated.** In a simulation at 60 °C, a typical ASA print held a brief 100 N push or pull on the case (about 10 kg) with a margin of at least 2: 2.5 for the wall shelf and 2.1 for the flat bracket. A poorly bonded print of either could break at less than 100 N. No print was tested, and the simulation is for a unit screwed to a flat wall. It leaves out the screws and wall plugs. In the same kind of simulation, the flat bracket held only by bands round a pipe failed when it was twisted. Don't mount the unit where it could fall on someone, and don't use it as a handle.
+**Strength is only simulated.** In a simulation at 60 °C, a typical ASA print held a brief 100 N push or pull on the case (about 10 kg) with a margin of at least 2: 2.6 for the wall shelf and 2.1 for the flat bracket, printed with 6 walls and 50% infill. A poorly bonded print of either could break at less than 100 N. No print was tested, and the simulation is for a unit screwed to a flat wall. It leaves out the screws and wall plugs. In the same kind of simulation, the flat bracket held only by bands round a pipe failed when it was twisted. Don't mount the unit where it could fall on someone, and don't use it as a handle.
 
 > **Printed a shelf or bracket from files downloaded before 25 December 2026, 22:00 India time?** Do not use it. The first shelf had only two wall screws and thin sides, and the first flat bracket was 5 mm thick. Both were too weak in a simulation.
+>
+> **Printed the hood before 23:00 that day?** It is 3 mm lower. It still fits a hand-wired unit if it closes without pressing on the boards, but it does not fit over the circuit board.
 
 ## Wiring
 
-Also as [a PDF](docs/wiring_diagram.pdf) for printing.
+This is for a unit wired by hand. The [circuit board](#circuit-board) below replaces most of it. Also as [a PDF](docs/wiring_diagram.pdf) for printing.
 
 ![Pump monitor wiring diagram with every part named](docs/images/pump_monitor_wiring.png)
 
@@ -125,6 +127,39 @@ The Wio-SX1262 radio board has a 10 kΩ resistor from D0 to 3V3, and a small but
 
 If this goes wrong, the monitor is meant to notice: it reports `sensor_fault` in place of the pump's readings. This has been tested on a computer only.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. No mains voltage comes to it.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+It is 52 × 40 mm with two copper layers and fits on the tray, under the hood of 25 December 2026, 23:00 or later. The files are in [`hardware/pcb`](hardware/pcb): the KiCad project, a 3D model, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files, parts list, placement list, [schematic](hardware/pcb/fabrication/pump_monitor_schematic.pdf) and [assembly drawing](hardware/pcb/fabrication/pump_monitor_assembly_drawing.pdf).
+
+**Ordering.** Upload `pump_monitor_gerbers.zip`: 2 layers, 1.6 mm thick, lead-free finish. The board maker can fit the small parts. Check the part numbers and the direction of the diodes and the transistor in the maker's preview. The sockets and the two radio boards are soldered by hand.
+
+| Socket | What goes in |
+|---|---|
+| `BATTERY`, JST PH 2-pin | The cell, only after its polarity has been checked with a meter |
+| `SOLAR`, JST XH 2-pin | The panel, + and − as printed on the board |
+| `HEAT SW`, JST XH 3-pin | The heat switch, on the two outer pins |
+| `CLAMP`, JST XH 4-pin | The clamp's two signal wires, on the outer pins `A` and `B`, either way round. The two middle pins stay empty |
+
+**Putting it together.** Finish all soldering before the battery goes into the case.
+
+1. Solder the small parts, then the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO. Lower the XIAO onto the board with the wires through the two inner holes, + and − as marked. Check that nothing touches underneath, then solder its 14 pins and the two wires, and cut them short. **Pin D0 is not cut here**: the board does not join it to the radio board.
+3. Solder two rows of 7 pins for the Wio-SX1262 board. It goes on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Cut the pins underneath to 2 mm or less. With a meter, check that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. First power it from USB alone, without the battery, and load the program. Then unplug USB, check the battery's plus and minus with a meter, and plug the battery in.
+6. Unplug the battery again. Stick insulating (Kapton) tape over the heads of the tray's steel screws, because two of them sit close under the radio boards' pins and could short them. Lay the board on 2.5 mm foam tape that does not conduct, and hold it with the tray's cable ties. Put no screws above the battery.
+
+Not confirmed yet: the exact heights of the two radio boards and their pins. Measure yours before you solder. In the pictures the radio boards are simplified. For a product to sell, the next step would be one board with its own certified radio module.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -140,9 +175,9 @@ Use the latest program on the receiver too, so that it knows the pump's readings
 
 Do steps 1 to 6 on the table, away from the mains.
 
-1. [Cut pin D0 and check it with a meter](#cut-pin-d0-before-you-join-the-two-boards). Finish all the soldering before the battery goes into the case. If you have to change the plug on the cell, cut and join one wire at a time, so that the two never touch.
-2. Bring the clamp's lead up through the base and tie a knot or a cable tie inside it, so that a pull does not reach the terminal. Seal the hole with silicone. Strap the clamp board and the radio to the tray.
-3. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Then put the clamp's two wires in the screw terminal.
+1. With the circuit board, build it [as above](#circuit-board) and skip the D0 cut. Wired by hand, [cut pin D0 and check it with a meter](#cut-pin-d0-before-you-join-the-two-boards). Finish all the soldering before the battery goes into the case. If you have to change the plug on the cell, cut and join one wire at a time, so that the two never touch.
+2. Bring the clamp's lead up through the base and tie a knot or a cable tie inside it, so that a pull does not reach the terminal. Seal the hole with silicone. Strap the circuit board, or the clamp board and the radio, to the tray.
+3. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Then connect the clamp's two wires.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
 6. **Check the battery's plus and minus with a meter** against the plug's other half before you plug it in. JST plugs are sold with either wire order, and the wrong one can destroy the board or overheat the cell. Then plug it in and close the hood with four screws. Check that the receiver hears it and does not show **Sensor needs checking**.
@@ -214,7 +249,7 @@ On LoRaWAN, reports are limited to about 30 seconds of sending a day. Warnings m
 - **Not a protection device.** Reports can get lost and batteries run down. It cannot stop the pump.
 - **Current range.** About 0.3 to 25 A, measured to within a few percent at best. That suits home pumps from about 0.25 to 3 HP. Above that, use a larger clamp and change `CLAMP_MA_PER_MV` in `config.h`.
 - **A power cut looks like a stopped pump.**
-- **Battery life** has not been measured. The estimate is about 4 mAh a day, or roughly three months without sun, with pin D0 cut as described.
+- **Battery life** has not been measured. The estimate is about 4 mAh a day, or roughly three months without sun, with pin D0 cut as described, or with the circuit board.
 - **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch stops solar charging above 40 °C, but not charging by USB.
 - **Dark pump rooms.** The panel needs daylight. Without it, expect to charge by USB about every three months, with the pump's supply off.
 - **Rain.** The case is meant to shed rain but is not sealed. Keep it upright.
@@ -227,7 +262,7 @@ On LoRaWAN, reports are limited to about 30 seconds of sending a day. Warnings m
 |---|---|
 | [`firmware/pump_monitor`](firmware/pump_monitor) | The program. `pump_monitor.ino` and `pump_math.h` are about pumps. `sensor_node.h` and `sensor_link.h` are shared and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files. `source` has the design files behind them, and `picture.json` for the pictures above |
+| [`hardware`](hardware) | STL, 3MF and STEP files. `pcb` has the circuit board. `source` has the design files behind them, and `picture.json` for the pictures above |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
