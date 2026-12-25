@@ -16,7 +16,7 @@ A small solar monitor for a home water pump that you can print and build yoursel
 - **Left on.** It warns when the pump runs longer than you allow, 60 minutes at first.
 - **Started and stopped.** It looks at the current every 10 seconds and reports a change at once.
 - **Runs on sunlight.** A 68 × 37 mm solar panel on top charges a 500 mAh lithium battery inside. The unit is about 74 × 46 mm and 50 mm high, on a wall shelf that tilts the panel to shed rain.
-- **Two ways to report.** It uses the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass its reports on to Boodskap, or a LoRaWAN gateway. You can switch later without opening it.
+- **Two ways to report.** It uses a LoRaWAN gateway or the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass its reports on to [Boodskap](https://boodskap.io), an IoT platform. You can switch later without opening it.
 
 It only watches. It **does not switch the pump off**, and it does not replace a dry-run preventer, an overload relay or a fuse.
 
