@@ -1,0 +1,16 @@
+partdown 3
+part "Current clamp" {
+  bought
+  designation "SCT-013-030 split-core clamp, 30 A gives 1 V"
+  mass 50 g
+  color "#2f6db0"
+  // rough: outline only. Sellers' drawings differ, and no printed part depends on it
+  sketch plan on xz {
+    outline = rect(32 mm, 57 mm, corner: 4 mm) - rect(13 mm, 13 mm, center: [0, 14 mm], corner: 2 mm)
+  }
+  body = extrude(plan, 22 mm, both: true)
+  // Line where it opens
+  sketch split_plan on body.front { seam = rect(32 mm, 0.8 mm, center: [0, 14 mm]) }
+  seam = cut(split_plan, depth: 0.6 mm)
+  frame hang = place(body.top, at: [0, 0])
+}

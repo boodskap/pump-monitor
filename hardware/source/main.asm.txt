@@ -1,0 +1,34 @@
+partdown 3
+assembly "Pump monitor" {
+  use shelf = part("shelf.part")
+  use base = part("base.part")
+  use hood = part("hood.part")
+  use tray = part("tray.part")
+  use shade = part("shade.part")
+  use spacers = part("spacer.part", copies: 4)
+  use wire_sleeve = part("spacer.part", bore: 4 mm)
+  use battery = part("battery.part")
+  use heat_switch = part("heat_switch.part")
+  use radio = part("radio.part")
+  use panel = part("panel.part")
+  use clamp_board = part("clamp_board.part")
+  use clamp = part("clamp.part")
+
+  joint base_on = fixed(shelf.seat, base.home, same_way: true)
+  joint hood_on = fixed(base.home, hood.home, same_way: true)
+  joint tray_on = fixed(base.home, tray.home, same_way: true)
+  joint spacers_on = fixed(hood.posts, spacers.foot)
+  joint sleeve_on = fixed(hood.wire_seat, wire_sleeve.foot)
+  joint shade_on = fixed(wire_sleeve.head, shade.seat)
+  joint panel_on = fixed(shade.panel_seat, panel.foot)
+
+  joint battery_in = fixed(base.home, battery.foot, offset_a: place(origin: [0, 0, 9.75 mm], z: [0, 0, 1]), offset_b: place(origin: [0, 0, 0], z: [0, 0, -1]), same_way: true)
+  joint switch_in = fixed(base.home, heat_switch.foot, offset_a: place(origin: [21.9 mm, 0, 9.75 mm], z: [0, 0, 1]), offset_b: place(origin: [0, 0, 0], z: [0, 0, -1]), same_way: true)
+  joint radio_in = fixed(base.home, radio.foot, offset_a: place(origin: [21.5 mm, 0, 17.35 mm], z: [0, 0, 1]), offset_b: place(origin: [0, 0, 0], z: [0, 0, -1]), same_way: true)
+  joint board_in = fixed(base.home, clamp_board.foot, offset_a: place(origin: [-13 mm, -4.4 mm, 17.4 mm], z: [0, 0, 1]), offset_b: place(origin: [0, 0, 0], z: [0, 0, -1]), same_way: true)
+  // The clamp goes round a wire in the pump's switch box. Here it stands beside, for show
+  frame beside = place(origin: [75 mm, -14 mm, -8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  joint clamp_at = fixed(beside, clamp.hang, same_way: true)
+
+  check no_collisions()
+}

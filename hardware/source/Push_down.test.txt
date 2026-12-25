@@ -1,0 +1,79 @@
+{
+ "title": "Hard push down",
+ "format": "4.156",
+ "target": 2,
+ "body": "shelf",
+ "inputs": [
+  "shelf.tilt",
+  "shelf.gap",
+  "hood.top"
+ ],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1smj7622166136261;axis=z;parts=106di,1,0 5gjkq,1,1 acm94,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 ojxsz,1,1 rvfg0,1,1 st2mn,1,0 stak5,1,0 uojy0,5,0;5gjkq:contact=-37,37,-37,37 -55.1,0,-55.1,-9.4 -64,0,-6.6,0;ojxsz:contact=-37,37,-37,37 -55.1,0,-55.1,-8.9 -64,0,-9.6,0;rvfg0:contact=-37,37,-34.3,34.3 -55.1,0,-54.5,-13.1 -64,0,0,0;shelf.tilt @ shelf.tilt:deg1:10 @ shelf.tilt=10;shelf.gap @ shelf.gap:mm1:9 @ shelf.gap=9;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;5gjkq:layout=3400,0,0,-35.1,14.8,74,55.1,64;#=wxzdh5",
+  "strength": "formed=",
+  "answer": "source=d1smj7622166136261;axis=z;solid=3898708581;strength=2830804090;up=[0,0,1];asked=1161521443;seconds=28",
+  "edges": "102zzpv=x 0~0 -16.4~16.4 middle min0:-5 max0:5,y -38.2~-38.2 -48.65~-13.04 near min0:-36.44 min:-48.65,z 31.9~31.9 -16.16~-2.54 near max:-2.54 max:-2.54|lead_hole hole [0,-0.17,0.98] from [-5,-36.44,-15.29] to [5,-25.03,-4.69] 0t7z-lpm3-233-@00yu"
+ },
+ "partBox": [
+  [-37,-55.15,-64],
+  [37,0,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": 0,
+ "allowances": [
+  {
+   "name": "at 60 °C in the sun",
+   "strength": 0.6,
+   "stiffness": 0.7
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-17.25,-10,-27.25] to [-12.75,0,-22.75] 0t7z-c520-314-enmf-09y0-@0jqb"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "wall_screws hole [0,1,0] from [12.75,-10,-27.25] to [17.25,0,-22.75] 0t7z-nsam-314-zk1w-nghl-@ep7g"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "wall_screws hole [0,1,0] from [12.75,-10,-52.25] to [17.25,0,-47.75] 0t7z-em1k-314-09y0-enmf-@gi29"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-17.25,-10,-52.25] to [-12.75,0,-47.75] 0t7z-lbb2-314-nghl-zk1w-@8xi2"
+   ]
+  },
+  {
+   "name": "Wall",
+   "faces": [
+    "body flat [0,1,0] from [-37,0,-64] to [37,0,0] 0t7z-lpm3-95-@l356"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pull on the case",
+   "faces": [
+    "mount hole [0,0.17,-0.98] from [-16.4,-48.65,-16.16] to [-13.6,-44.55,-8.09] 0t7z-lbb2-205-hx82-zw98-@4njq",
+    "mount hole [0,0.17,-0.98] from [-16.4,-17.14,-10.6] to [-13.6,-13.04,-2.54] 0t7z-kr0e-205-vj8f-0ce7-@fg5r",
+    "mount hole [0,0.17,-0.98] from [13.6,-48.65,-16.16] to [16.4,-44.55,-8.09] 0t7z-em1k-205-0ce7-vj8f-@6ze5",
+    "mount hole [0,0.17,-0.98] from [13.6,-17.14,-10.6] to [16.4,-13.04,-2.54] 0t7z-f6c8-205-zw98-hx82-@14yg"
+   ],
+   "through": [0,"-38.2 mm","31.9 mm"],
+   "force": [0,0,"-100 N"],
+   "supports": false
+  }
+ ]
+}

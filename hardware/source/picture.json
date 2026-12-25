@@ -1,0 +1,300 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "hide": [],
+ "looks": {
+  "shelf": "blue",
+  "tray": "teal",
+  "battery": "lipo",
+  "heat_switch": "cream",
+  "radio": "xiao_radio",
+  "panel": "solar_panel",
+  "clamp_board": "board",
+  "clamp": "black"
+ },
+ "exploded": {
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   [
+    "clamp_board",
+    "radio"
+   ],
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   [
+    "shelf",
+    "clamp"
+   ]
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Spacers",
+    "printed, air gap for cooling"
+   ],
+   "wire_sleeve": [
+    "Wire sleeve",
+    "printed, for the panel's wires"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "clamp_board": [
+    "Clamp board",
+    "hand soldered"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "nRF52840, Wio-SX1262",
+    "r"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "503035, 500 mAh, protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C"
+   ],
+   "base": [
+    "Base",
+    "printed"
+   ],
+   "shelf": [
+    "Wall shelf",
+    "printed"
+   ],
+   "clamp": [
+    "Current clamp",
+    "SCT-013-030, 30 A / 1 V"
+   ]
+  }
+ },
+ "cutaway": {
+  "cut": [
+   "hood",
+   "shade",
+   "panel",
+   "tray",
+   "base",
+   "spacers",
+   "wire_sleeve"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -45,
+   "remove": "-"
+  },
+  "view": [
+   0.25,
+   -1,
+   0.3
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     250,
+     8,
+     190
+    ],
+    "at": [
+     35,
+     4,
+     -20
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "box_back",
+    "box": [
+     62,
+     2,
+     92
+    ],
+    "at": [
+     80,
+     -1,
+     -35
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "box_l",
+    "box": [
+     2,
+     42,
+     92
+    ],
+    "at": [
+     49,
+     -21,
+     -35
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "box_r",
+    "box": [
+     2,
+     42,
+     92
+    ],
+    "at": [
+     111,
+     -21,
+     -35
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "box_t",
+    "box": [
+     64,
+     42,
+     2
+    ],
+    "at": [
+     80,
+     -21,
+     11
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "box_b",
+    "box": [
+     64,
+     42,
+     2
+    ],
+    "at": [
+     80,
+     -21,
+     -81
+    ],
+    "look": "grey"
+   },
+   {
+    "name": "supply_wire",
+    "cylinder": [
+     3.2,
+     60
+    ],
+    "axis": "y",
+    "at": [
+     75,
+     -30,
+     -22.6
+    ],
+    "look": "red"
+   },
+   {
+    "name": "lead_a",
+    "cylinder": [
+     1.8,
+     76
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     -33,
+     -52
+    ],
+    "look": "black"
+   },
+   {
+    "name": "lead_b",
+    "cylinder": [
+     1.8,
+     77
+    ],
+    "axis": "x",
+    "at": [
+     37.5,
+     -33,
+     -90
+    ],
+    "look": "black"
+   },
+   {
+    "name": "lead_c",
+    "cylinder": [
+     1.8,
+     26
+    ],
+    "axis": "z",
+    "at": [
+     75,
+     -33,
+     -77
+    ],
+    "look": "black"
+   }
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "charges the battery"
+   ],
+   "hood": [
+    "Printed hood",
+    "sheds rain"
+   ],
+   "clamp_board": [
+    "Clamp board",
+    "reads the clamp"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the warnings"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray"
+   ],
+   "shelf": [
+    "Wall shelf",
+    "four screws or a pole strap"
+   ],
+   "clamp": [
+    "Current clamp",
+    "round one wire only"
+   ],
+   "supply_wire": [
+    "Pump's supply wire",
+    "mains, never cut or opened"
+   ],
+   "box_r": [
+    "Pump switch box",
+    "electrician only, supply off"
+   ],
+   "lead_b": [
+    "Clamp lead",
+    "1 m, can be lengthened"
+   ]
+  }
+ }
+}

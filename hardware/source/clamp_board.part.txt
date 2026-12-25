@@ -1,0 +1,24 @@
+partdown 3
+part "Clamp board" {
+  made by solder
+  mass 8 g
+  color "#3f7d4e"
+  // rough: outline of a cut piece of prototype board with a 2-pin screw terminal
+  param x = 30 mm in 15..40 mm "Length"
+  param y = 25 mm in 15..28 mm "Width"
+  sketch plan on xy { outline = rect(x, y) }
+  board = extrude(plan, 1.6 mm)
+  // Solder joints underneath
+  sketch joints_plan on board.bottom { joints = rect(x - 4 mm, y - 4 mm) }
+  joints = extrude(joints_plan, 2 mm)
+  // Screw terminal for the clamp's two wires
+  sketch terminal_plan on board.top { terminal = rect(8 mm, 10.2 mm, center: [-9 mm, 0]) }
+  terminal = extrude(terminal_plan, 10 mm)
+  // Three resistors and a capacitor
+  sketch parts_plan on board.top {
+    r = repeat(rect(6.5 mm, 2.4 mm), at: [[5 mm, 8 mm], [5 mm, 3 mm], [5 mm, -2 mm]])
+    c = rect(5 mm, 3 mm, center: [5 mm, -8 mm])
+  }
+  small_parts = extrude(parts_plan, 2.4 mm)
+  frame foot = place(joints.bottom, at: [0, 0])
+}

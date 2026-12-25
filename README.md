@@ -32,7 +32,7 @@ flowchart LR
 
 ## Contents
 
-[Mains safety](#mains-safety) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions)
+[Mains safety](#mains-safety) · [How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions)
 
 ## Mains safety
 
@@ -46,9 +46,17 @@ Nothing in this design connects to the mains. The clamp only closes around the o
 - **Switch the pump's supply off before you open the monitor or plug in USB.** If the clamp or its lead were ever damaged, the electronics could become live.
 - **Keep the solar unit outside the switch box**, and at least an arm's length from open water.
 
+## How it fits together
+
+![Cutaway of the pump monitor on its wall shelf, with its clamp round the supply wire in the pump's switch box](docs/images/cutaway.png)
+
+![Exploded view of the pump monitor with every part named](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the switch box is only an example.
+
 ## Parts and cost
 
-About **₹2,460** in parts, plus about ₹440 for the case and assembly materials, before delivery and the electrician. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) serves many sensors and is bought once. These are Indian shop prices with GST, seen in December 2026, so check them before you order.
+About **₹2,460** in parts, plus about ₹470 for the case and assembly materials, before delivery and the electrician. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) serves many sensors and is bought once. These are Indian shop prices with GST, seen in December 2026, so check them before you order.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -62,9 +70,9 @@ About **₹2,460** in parts, plus about ₹440 for the case and assembly materia
 | 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
 | 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
 | Prototype board 30 × 25 mm, 2-pin screw terminal, 470 kΩ (2), 10 kΩ, 1 µF ceramic capacitor | | 40 (est.) |
-| **Case and assembly** | | **440 (est.)** |
-| ASA filament, about 90 g | | 100 |
-| M2.5 screws: 14 mm pan head (3, tray), 10 mm pan head (4, hood), 10 mm countersunk (4), 12 mm countersunk with nuts (4) | | 90 |
+| **Case and assembly** | | **470 (est.)** |
+| ASA filament, about 120 g | | 130 |
+| M2.5 screws: 14 mm pan head (3, tray), 10 mm pan head (4, hood), 14 mm countersunk with a hex socket (4, shelf), 12 mm countersunk with nuts (4) | | 90 |
 | Neutral-cure silicone, cable ties, insulating sleeve, thin wire, wall plugs and screws | | 250 |
 
 ## Printing
@@ -75,14 +83,12 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 |---|---|---|
 | `base`, `hood`, `tray`, `sunshade`, `wire_sleeve` | 1 each | The housing, shared with our other sensors |
 | `spacer_print_4` | 4 | Air gap under the sunshade, print solid |
-| `wall_shelf` | 1 | Holds the unit on a wall or a pole, with the panel facing the sky |
-| `flat_bracket_optional` | 1 | In place of the shelf on a level surface |
+| `wall_shelf` | 1 | Holds the unit on a wall or a pole, with the panel facing the sky. Print it at 40% infill |
+| `flat_bracket_optional` | 1 | In place of the shelf on a level surface. It is 8 mm thick, so fix the unit to it with four M2.5 × 14 mm countersunk screws |
 
 Use ASA, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30 to 40% infill.
 
-![Inside the monitor: clamp board on the left, radio on the right](docs/images/inside.png)
-
-*Drawn from the 3D model, with the hood off. The boards are simplified.*
+In a simulation, the wall shelf held a brief 100 N pull or push on the unit (about 10 kg) in a typical ASA print at 60 °C, with a margin of a little over 2. A poorly bonded print could break at less than 100 N. This is an estimate and not a test of a real print, and it leaves out the wall screws and plugs.
 
 ## Wiring
 
@@ -127,8 +133,8 @@ Do steps 1 to 6 on the table, away from the mains.
 3. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Then put the clamp's two wires in the screw terminal.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
-6. Plug in the battery and close the hood with four screws. Check that the receiver hears it.
-7. Fix the shelf to a sunny wall near the switch box, with two 4 mm screws or with hose clamps through its slots. The clamp's lead is about 1 m long. If the sun is further away, lengthen it by up to about 5 m with a twisted pair or shielded cable, joined inside its own small insulated box and kept apart from mains cables. Screw the unit onto it from below.
+6. **Check the battery's plus and minus with a meter** against the plug's other half before you plug it in. JST plugs are sold with either wire order, and the wrong one can destroy the board or overheat the cell. Then plug it in and close the hood with four screws. Check that the receiver hears it.
+7. Lead the clamp's cable through the shelf and screw the unit onto it from below, with the four **M2.5 × 14 mm** countersunk screws and the short arm of a 1.5 mm hex key. Then fix the shelf to a sunny wall near the switch box, with four 4 mm screws and a long screwdriver, or with hose clamps through its slots. The clamp's lead is about 1 m long. If the sun is further away, lengthen it by up to about 5 m with a twisted pair or shielded cable, joined inside its own small insulated box and kept apart from mains cables.
 8. Tie the lead to the slots at the foot of the shelf. Let it hang in a loop first, so that rain drips off.
 9. **Electrician:** with the supply off and tested, close the clamp around **one** insulated live wire that feeds the pump. It goes on the supply side of the starter or capacitor box, so that all of the motor's current passes through it. Around live and neutral together it reads nothing. On a three-phase pump, any one phase will do.
 
@@ -208,7 +214,7 @@ On LoRaWAN, reports are limited to about 30 seconds of sending a day. Warnings m
 |---|---|
 | [`firmware/pump_monitor`](firmware/pump_monitor) | The program. `pump_monitor.ino` and `pump_math.h` are about pumps. `sensor_node.h` and `sensor_link.h` are shared and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files |
+| [`hardware`](hardware) | STL, 3MF and STEP files. `source` has the design files behind them, and `picture.json` for the pictures above |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

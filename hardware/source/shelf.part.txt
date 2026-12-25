@@ -1,0 +1,65 @@
+partdown 3
+part "Wall shelf" {
+  use base = part("base.part")
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  param tilt = 10 deg in 5..25 deg "Slope of the shelf"
+  param thick = 9 mm in 6..10 mm "Thickness of the shelf"
+  param wall_t = 10 mm in 6..14 mm "Thickness of the wall plate"
+  param cheek_t = 10 mm in 4..10 mm "Thickness of the cheeks"
+  param drop = 64 mm in 56..90 mm "Height of the wall plate"
+  param gap = 9 mm in 9..20 mm "Gap between the unit and the wall"
+  let c = cos(tilt)
+  let s = sin(tilt)
+  // Distances down the slope, from the wall
+  let middle = gap + base.width / 2
+  let reach = middle + base.width / 2 + 1 mm
+  let half_w = base.length / 2
+  // The underside of the shelf where it meets the wall plate
+  let under = -wall_t * tan(tilt) - thick / c
+
+  // Wall plate and sloping shelf in one side view. The slope sheds rain away from the wall
+  sketch side_view on yz {
+    outline = polygon([[0, 0], [0, -drop], [-wall_t, -drop], [-wall_t, under], [-reach * c + thick * s, -reach * s - thick * c], [-reach * c, -reach * s]])
+  }
+  body = extrude(side_view, base.length, both: true)
+
+  // Cheeks that stiffen the shelf, and leave room for a hex key between them
+  let tip = reach * 0.9
+  sketch cheek_plan on yz(half_w - cheek_t) {
+    outline = polygon([[-wall_t + 1 mm, under + 1 mm], [-wall_t + 1 mm, -drop + 1 mm], [-wall_t - 3 mm, -drop + 1 mm], [-tip * c, -tip * s - thick / c - 5 mm], [-tip * c, -tip * s - thick / c + 1 mm]])
+  }
+  cheek = extrude(cheek_plan, cheek_t)
+  other_cheek = mirror(cheek, across: yz)
+
+  // STANDARD MOUNT: four M2.5 x 14 socket countersunk screws come up from below into the base.
+  // The gap keeps the short arm of a hex key clear of the wall plate
+  let at_front = middle + 16 mm
+  let at_back = middle - 16 mm
+  mount = hole(body.side(edge[3]), at: [[-15 mm, -at_front * c, -at_front * s], [15 mm, -at_front * c, -at_front * s], [15 mm, -at_back * c, -at_back * s], [-15 mm, -at_back * c, -at_back * s]], d: 2.8 mm, countersink_d: 5.4 mm)
+  // Way down for the clamp's lead
+  lead_hole = hole(body.side(edge[3]), at: [0, -middle * c, -middle * s], d: 10 mm)
+
+  // Four screws into the wall
+  wall_screws = hole(body.side(edge[2]), at: [[-15 mm, 0, -25 mm], [15 mm, 0, -25 mm], [15 mm, 0, -50 mm], [-15 mm, 0, -50 mm]], d: 4.5 mm)
+  // Slots for hose clamps or cable ties up to 9 mm wide, to strap it to a pole
+  sketch strap_plan on body.side(edge[2]) {
+    straps = repeat(rect(3.5 mm, 10 mm, corner: 1 mm), at: [[-24.5 mm, -25 mm], [24.5 mm, -25 mm], [-24.5 mm, -50 mm], [24.5 mm, -50 mm]])
+  }
+  straps = cut(strap_plan)
+  // A cable tie here takes the pull on the clamp's lead. It lies in a groove behind the plate
+  sketch tie_plan on body.side(edge[2]) { ties = repeat(rect(2 mm, 4 mm), at: [[-4 mm, -57 mm], [4 mm, -57 mm]]) }
+  ties = cut(tie_plan)
+  sketch groove_plan on body.side(edge[0]) { groove = rect(10 mm, 4 mm, center: [0, -57 mm]) }
+  tie_groove = cut(groove_plan, depth: 1.8 mm)
+
+  // Rounded like the unit that stands on it
+  shelf_corners = fillet(edges(near: [half_w, -reach * c + thick * s / 2, -reach * s - thick * c / 2]) + edges(near: [-half_w, -reach * c + thick * s / 2, -reach * s - thick * c / 2]), 8 mm)
+  plate_corners = fillet(edges(near: [half_w, -wall_t / 2, -drop]) + edges(near: [-half_w, -wall_t / 2, -drop]), 5 mm)
+
+  frame seat = place(body.side(edge[5]), at: [0, -middle * c, -middle * s], x: [1, 0, 0])
+  frame print_bed = place(body.side(edge[0]), at: [0, 0, -15 mm])
+}
