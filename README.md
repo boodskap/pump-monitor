@@ -64,7 +64,7 @@ About **₹2,460** in parts, plus about ₹440 for the case and assembly materia
 | Prototype board 30 × 25 mm, 2-pin screw terminal, 470 kΩ (2), 10 kΩ, 1 µF ceramic capacitor | | 40 (est.) |
 | **Case and assembly** | | **440 (est.)** |
 | ASA filament, about 90 g | | 100 |
-| M2.5 screws: 10 mm pan head (7), 10 mm countersunk (4), 12 mm countersunk with nuts (4) | | 90 |
+| M2.5 screws: 14 mm pan head (3, tray), 10 mm pan head (4, hood), 10 mm countersunk (4), 12 mm countersunk with nuts (4) | | 90 |
 | Neutral-cure silicone, cable ties, insulating sleeve, thin wire, wall plugs and screws | | 250 |
 
 ## Printing
@@ -122,9 +122,9 @@ The receiver must run the program of 25 December 2026 or later, which knows the 
 
 Do steps 1 to 6 on the table, away from the mains.
 
-1. Tape the battery to the base with the heat switch touching it, then screw the tray over them.
-2. Strap the clamp board and the radio to the tray, and finish the wiring.
-3. Bring the clamp's lead up through the base and tie a knot or a cable tie inside it, so that a pull does not reach the terminal. Seal the hole with silicone.
+1. Finish all the soldering before the battery goes into the case. If you have to change the plug on the cell, cut and join one wire at a time, so that the two never touch.
+2. Bring the clamp's lead up through the base and tie a knot or a cable tie inside it, so that a pull does not reach the terminal. Seal the hole with silicone. Strap the clamp board and the radio to the tray.
+3. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Then put the clamp's two wires in the screw terminal.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
 6. Plug in the battery and close the hood with four screws. Check that the receiver hears it.
