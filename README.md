@@ -128,7 +128,7 @@ Do steps 1 to 6 on the table, away from the mains.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
 6. Plug in the battery and close the hood with four screws. Check that the receiver hears it.
-7. Fix the shelf to a sunny wall near the switch box, with two 4 mm screws or with hose clamps through its slots. Screw the unit onto it from below.
+7. Fix the shelf to a sunny wall near the switch box, with two 4 mm screws or with hose clamps through its slots. The clamp's lead is about 1 m long. If the sun is further away, lengthen it by up to about 5 m with a twisted pair or shielded cable, joined inside its own small insulated box and kept apart from mains cables. Screw the unit onto it from below.
 8. Tie the lead to the slots at the foot of the shelf. Let it hang in a loop first, so that rain drips off.
 9. **Electrician:** with the supply off and tested, close the clamp around **one** insulated live wire that feeds the pump. It goes on the supply side of the starter or capacitor box, so that all of the motor's current passes through it. Around live and neutral together it reads nothing. On a three-phase pump, any one phase will do.
 
@@ -197,6 +197,7 @@ On LoRaWAN, reports are limited to about 30 seconds of sending a day. Warnings m
 - **A power cut looks like a stopped pump.**
 - **Battery life** has not been measured. The estimate is about 4 mAh a day, or roughly three months without sun.
 - **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch stops solar charging above 40 °C, but not charging by USB.
+- **Dark pump rooms.** The panel needs daylight. Without it, expect to charge by USB about every three months, with the pump's supply off.
 - **Rain.** The case is meant to shed rain but is not sealed. Keep it upright.
 - **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Selling these units would need equipment type approval and safety testing.
