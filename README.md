@@ -73,7 +73,7 @@ About **₹2,460** in parts, plus about ₹485 for the case and assembly materia
 | **Case and assembly** | | **485 (est.)** |
 | ASA filament, about 135 g | | 145 |
 | M2.5 screws: 14 mm pan head (3, tray), 10 mm pan head (4, hood), 14 mm countersunk with a hex socket (4, shelf), 12 mm countersunk with nuts (4) | | 90 |
-| Neutral-cure silicone, cable ties, insulating sleeve, thin wire, wall plugs and screws | | 250 |
+| Neutral-cure silicone, foam tape and pad, insulating tape, cable ties, insulating sleeve, thin wire, wall plugs and screws | | 250 |
 
 ## Printing
 
@@ -156,7 +156,8 @@ It is 52 × 40 mm with two copper layers and fits on the tray, under the hood of
 3. Solder two rows of 7 pins for the Wio-SX1262 board. It goes on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
 4. Cut the pins underneath to 2 mm or less. With a meter, check that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 5. First power it from USB alone, without the battery, and load the program. Then unplug USB, check the battery's plus and minus with a meter, and plug the battery in.
-6. Unplug the battery again. Stick insulating (Kapton) tape over the heads of the tray's steel screws, because two of them sit close under the radio boards' pins and could short them. Lay the board on 2.5 mm foam tape that does not conduct, and hold it with the tray's cable ties. Put no screws above the battery.
+6. Unplug the battery again. Stick insulating (Kapton) tape over the heads of the tray's steel screws, because two of them sit close under the radio boards' pins and could short them. Lay the board on 2.5 mm foam tape that does not conduct.
+7. Stick a pad of soft foam, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, clear of the sunshade's nuts. The closed hood then keeps the board down. The pad should touch the hood's roof lightly: make it 1 to 1.5 mm thicker than the gap you measure. Use no cable ties for the board, because the tray's slots can't hold it, and no screws, because the battery is right below.
 
 Not confirmed yet: the exact heights of the two radio boards and their pins. Measure yours before you solder. In the pictures the radio boards are simplified. For a product to sell, the next step would be one board with its own certified radio module.
 
@@ -176,7 +177,7 @@ Use the latest program on the receiver too, so that it knows the pump's readings
 Do steps 1 to 6 on the table, away from the mains.
 
 1. With the circuit board, build it [as above](#circuit-board) and skip the D0 cut. Wired by hand, [cut pin D0 and check it with a meter](#cut-pin-d0-before-you-join-the-two-boards). Finish all the soldering before the battery goes into the case. If you have to change the plug on the cell, cut and join one wire at a time, so that the two never touch.
-2. Bring the clamp's lead up through the base and tie a knot or a cable tie inside it, so that a pull does not reach the terminal. Seal the hole with silicone. Strap the circuit board, or the clamp board and the radio, to the tray.
+2. Bring the clamp's lead up through the base and tie a knot or a cable tie inside it, so that a pull does not reach the terminal. Seal the hole with silicone. The circuit board goes on the tray with foam tape and a foam pad, [as above](#circuit-board). Wired by hand, tie the radio to the tray through the two slots beside it. Stick the clamp board down with foam tape that does not conduct, and put a soft foam pad on top that lightly touches the hood's roof. Don't put a cable tie over the battery: the cell needs room to swell.
 3. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Then connect the clamp's two wires.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
