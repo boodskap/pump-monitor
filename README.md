@@ -157,7 +157,7 @@ It is 52 × 40 mm with two copper layers and fits on the tray, under the hood of
 4. Cut the pins underneath to 2 mm or less. With a meter, check that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
 5. First power it from USB alone, without the battery, and load the program. Then unplug USB, check the battery's plus and minus with a meter, and plug the battery in.
 6. Unplug the battery again. Stick insulating (Kapton) tape over the heads of the tray's steel screws, because two of them sit close under the radio boards' pins and could short them. Lay the board on 2.5 mm foam tape that does not conduct.
-7. Stick a pad of soft foam, about 10 × 15 mm and 5 mm thick, on top of the LoRa board, clear of the sunshade's nuts. The closed hood then keeps the board down. The pad should touch the hood's roof lightly: make it 1 to 1.5 mm thicker than the gap you measure. Use no cable ties for the board, because the tray's slots can't hold it, and no screws, because the battery is right below.
+7. Stick a pad of soft foam, about 10 × 12 mm and 7 mm thick, on the flat top of the LoRa board, between its two rows of pin tips and at the end away from its button. The closed hood then keeps the board down. The pad should touch the hood's roof lightly: the gap is 5.7 mm in the 3D model, so measure yours and take foam 1 to 1.5 mm thicker. Use no cable ties for the board, because the tray's slots can't hold it, and no screws, because the battery is right below.
 
 Not confirmed yet: the exact heights of the two radio boards and their pins. Measure yours before you solder. In the pictures the radio boards are simplified. For a product to sell, the next step would be one board with its own certified radio module.
 
