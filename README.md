@@ -1,0 +1,216 @@
+# Pump Monitor
+
+A small solar monitor for a home water pump that you can print and build yourself. A clamp around one insulated wire senses the motor's current. The monitor reports by LoRa when the pump starts or stops, and warns when it runs dry or is left on. It uses a [home receiver](https://github.com/boodskap/lora-receiver) or a LoRaWAN gateway.
+
+![The monitor on its wall shelf, beside the current clamp](docs/images/unit_and_clamp.png)
+
+> [!CAUTION]
+> **Mains voltage can kill.** The clamp goes inside or beside the pump's switch box, so have a licensed electrician fit it, with the supply switched off at the breaker and tested. Read [Mains safety](#mains-safety) first.
+
+> [!IMPORTANT]
+> This is a first prototype. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards or on a real pump yet. Have someone qualified check the design before you use it.
+
+## What it does
+
+- **Running dry.** You teach it the pump's normal current once. When the current stays well below that, it warns, usually within a minute.
+- **Left on.** It warns when the pump runs longer than you allow, 60 minutes at first.
+- **Started and stopped.** It looks at the current every 10 seconds and reports a change at once.
+- **Runs on sunlight.** A 68 × 37 mm solar panel on top charges a 500 mAh lithium battery inside. The unit is about 74 × 46 mm and 50 mm high, on a wall shelf that tilts the panel to shed rain.
+- **Two ways to report.** It uses the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass its reports on to Boodskap, or a LoRaWAN gateway. You can switch later without opening it.
+
+It only watches. It **does not switch the pump off**, and it does not replace a dry-run preventer, an overload relay or a fuse.
+
+```mermaid
+flowchart LR
+  P[Pump supply wire] -. clamp .-> M[Pump monitor]
+  M -- LoRa --> R[Home receiver]
+  M -- or LoRaWAN --> G[Gateway and network server]
+  R --> D[Display and web page]
+  R -- home Wi-Fi --> S[Boodskap]
+  G --> S
+```
+
+## Contents
+
+[Mains safety](#mains-safety) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly-and-mounting) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Limits](#limits-and-cautions)
+
+## Mains safety
+
+Nothing in this design connects to the mains. The clamp only closes around the outside of a wire. The danger is in reaching that wire.
+
+- **Use an electrician.** Switch the supply off at the breaker, keep it from being switched on again, and test that the wire is dead.
+- **Clamp an insulated wire only.** Never strip, cut or join a mains wire for this, and never clamp bare metal.
+- **Keep the clamp's lead away from mains wires and terminals.** Its thin insulation is not made to touch them. Give it its own insulating sleeve and its own cable entry, and tie it down.
+- **Leave the box closed.** The clamp must fit with the cover on and without squeezing any wire. If it does not fit, do not use it there.
+- **Buy the right clamp.** SCT-013-**030** has its load resistor inside. The SCT-013-**000** has none, and its open lead can reach a dangerous voltage.
+- **Switch the pump's supply off before you open the monitor or plug in USB.** If the clamp or its lead were ever damaged, the electronics could become live.
+- **Keep the solar unit outside the switch box**, and at least an arm's length from open water.
+
+## Parts and cost
+
+About **₹2,460** in parts, plus about ₹440 for the case and assembly materials, before delivery and the electrician. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) serves many sensors and is bought once. These are Indian shop prices with GST, seen in December 2026, so check them before you order.
+
+| Part | Qty | About ₹ |
+|---|---|---|
+| **Electronics** | | **2,458** |
+| Seeed XIAO nRF52840 with Wio-SX1262 kit, antenna included ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1 | 1,519 |
+| SCT-013-030 current clamp, 30 A / 1 V ([ElectronicsComp](https://electronicscomp.com/sct-013-030-30a-non-invasive-ac-current-sensor-clamp-sensor), ₹375 + GST) | 1 | 443 |
+| LiPo cell 503035, 3.7 V 500 mAh, with protection board (price of a similar cell) | 1 | 299 |
+| Solar panel, 5 V 60 mA, 68 × 37 mm ([iFuture](https://ifuturetech.org/product/0-3w-5v-60ma-solar-panel-with-wire/)) | 1 | 75 |
+| JST plug and socket with wires, 2-pin ([Probots](https://probots.co.in/jst-sm-2-pin-connector-pair-15cm-wire.html)) | 1 | 39 |
+| KSD9700 heat switch, 40 °C, normally closed ([iFuture](https://ifuturetech.org/product/ksd9700-250v-5a-plastic-thermostatic-temperature-switch-nc-40-c/)) | 1 | 25 |
+| 1N4733A zener diode, 5.1 V 1 W ([pack of 5](https://www.electroncomponents.com/5V1-Zener-Diode-1W-IN4733)) | 1 | 15 |
+| 1N5819 Schottky diode ([Quartz Components](https://quartzcomponents.com/products/1n5819-shottky-barrier-diode)) | 1 | 3 |
+| Prototype board 30 × 25 mm, 2-pin screw terminal, 470 kΩ (2), 10 kΩ, 1 µF ceramic capacitor | | 40 (est.) |
+| **Case and assembly** | | **440 (est.)** |
+| ASA filament, about 90 g | | 100 |
+| M2.5 screws: 10 mm pan head (7), 10 mm countersunk (4), 12 mm countersunk with nuts (4) | | 90 |
+| Neutral-cure silicone, cable ties, insulating sleeve, thin wire, wall plugs and screws | | 250 |
+
+## Printing
+
+The STL files in [`hardware/stl`](hardware/stl) are already turned the right way up, and none needs supports. [`all_printed_parts.3mf`](hardware/all_printed_parts.3mf) holds everything for one unit, and [the STEP file](hardware/pump_monitor.step) is there for changes in CAD.
+
+| File | Copies | What it is |
+|---|---|---|
+| `base`, `hood`, `tray`, `sunshade`, `wire_sleeve` | 1 each | The housing, shared with our other sensors |
+| `spacer_print_4` | 4 | Air gap under the sunshade, print solid |
+| `wall_shelf` | 1 | Holds the unit on a wall or a pole, with the panel facing the sky |
+| `flat_bracket_optional` | 1 | In place of the shelf on a level surface |
+
+Use ASA, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30 to 40% infill.
+
+![Inside the monitor: clamp board on the left, radio on the right](docs/images/inside.png)
+
+*Drawn from the 3D model, with the hood off. The boards are simplified.*
+
+## Wiring
+
+Also as [a PDF](docs/wiring_diagram.pdf) for printing.
+
+![Pump monitor wiring diagram with every part named](docs/images/pump_monitor_wiring.png)
+
+| From | To |
+|---|---|
+| Panel + | Heat switch, first leg |
+| Heat switch, second leg | 1N5819, plain end, and 1N4733A zener, striped end |
+| 1N5819, striped end | XIAO 5V |
+| 1N4733A zener, plain end, and panel − | GND |
+| Battery + and −, through the plug | XIAO BAT+ and BAT− pads |
+| XIAO 3V3 | Midpoint, through 470 kΩ |
+| Midpoint | GND, through the other 470 kΩ, with the 1 µF capacitor beside it |
+| Midpoint | Screw terminal, first pin |
+| Screw terminal, second pin | XIAO D0, through 10 kΩ |
+| Clamp's two signal wires | Screw terminal, either way round |
+
+Cut the 3.5 mm plug off the clamp's lead, so that no metal can be touched outside the case. Before you cut, find the two signal wires with a meter: they go to the plug's tip and sleeve.
+
+The radio uses D1 to D5 and D8 to D10. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+## Loading the firmware
+
+The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
+
+1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
+2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
+3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/pump_monitor/config.h) to the ones in your receiver. The key in this repository is public, so do not use it, and do not publish yours.
+4. Open `firmware/pump_monitor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+
+The receiver must run the program of 25 December 2026 or later, which knows the pump's readings.
+
+## Assembly and mounting
+
+Do steps 1 to 6 on the table, away from the mains.
+
+1. Tape the battery to the base with the heat switch touching it, then screw the tray over them.
+2. Strap the clamp board and the radio to the tray, and finish the wiring.
+3. Bring the clamp's lead up through the base and tie a knot or a cable tie inside it, so that a pull does not reach the terminal. Seal the hole with silicone.
+4. Stick the LoRa antenna flat inside the hood's long wall.
+5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
+6. Plug in the battery and close the hood with four screws. Check that the receiver hears it.
+7. Fix the shelf to a sunny wall near the switch box, with two 4 mm screws or with hose clamps through its slots. Screw the unit onto it from below.
+8. Tie the lead to the slots at the foot of the shelf. Let it hang in a loop first, so that rain drips off.
+9. **Electrician:** with the supply off and tested, close the clamp around **one** insulated live wire that feeds the pump. It goes on the supply side of the starter or capacitor box, so that all of the motor's current passes through it. Around live and neutral together it reads nothing. On a three-phase pump, any one phase will do.
+
+## Setting it up
+
+1. Set up the [LoRa Receiver](https://github.com/boodskap/lora-receiver) and open its web page. The monitor has its own card there. Give it a name.
+2. **Teach it the normal current.** Run the pump with water flowing for at least two minutes. Open the card's settings, press **Use the reading of now** beside *Current when pumping normally*, and save. Until you do this, there is no dry warning.
+3. Set *Longest normal run* to a little more than it takes to fill your tank.
+
+| Setting | At first | Meaning |
+|---|---|---|
+| `normal_ma` | 0 | Current with water flowing, in mA. 0 turns the dry warning off |
+| `dry_percent` | 80 | It counts as dry below this share of the normal current |
+| `max_run_min` | 60 | Minutes before it counts as left on |
+| `period_s` | 900 | Seconds between regular reports. Changes do not wait for these |
+
+It reports:
+
+| Name | Meaning |
+|---|---|
+| `running` | The motor is on, above 0.3 A |
+| `running_dry` | Below the dry limit for 20 seconds, not counting the first 30 seconds of a run |
+| `left_on` | On for longer than allowed |
+| `current_ma` | Current in mA, or 0 when off |
+| `run_time_min` | Length of this run, or of the last one |
+| `battery_mv`, `charging`, `battery_low` | Its battery |
+
+The receiver shows both warnings on its display and web page. For a message on your phone, send the readings on to Boodskap and make a rule there.
+
+### How sure is the dry warning?
+
+A pump without water usually draws less current, but **how much less differs a lot**. Many small single-phase motors draw a good part of their current even without a load, and the current also changes with your mains voltage. So test yours: note the current with water flowing, and compare it when the pump has lost its water, if that can be done briefly without harming it. Then set `dry_percent` between the two. If the two are close together, this method does not suit that pump. Use a flow or level sensor for it.
+
+### Settings over USB
+
+**Switch the pump's supply off first.** Then open the hood, connect USB, and open the Arduino IDE's Serial Monitor with line ending "New Line". Type `help` for the commands and `show` for the settings.
+
+## Using a LoRaWAN gateway
+
+The home receiver is not a LoRaWAN gateway. You need one in range, and a network server such as The Things Stack or ChirpStack 4. The firmware is set to India's IN865 band.
+
+1. Type `show` over USB to see the DevEUI. Register it as an OTAA device, Class A, LoRaWAN 1.0.4 with regional parameters RP002-1.0.4.
+2. Type these, and close the Serial Monitor:
+   ```
+   joineui 0000000000000000
+   appkey  <the 32 digits from the network server>
+   link lorawan
+   ```
+3. Paste [`lorawan/payload_formatter.js`](lorawan/payload_formatter.js) into the network server, for uplinks and downlinks.
+
+Settings go to the monitor as downlinks on port 1. It takes them after its next report.
+
+| JSON, with the formatter | Bytes | What it does |
+|---|---|---|
+| `{"normal_ma": 5000, "dry_percent": 75}` | `00 09 90 4E 0A 96 01` | Dry below 3.75 A |
+| `{"max_run_min": 90}` | `00 0B B4 01` | Left on after 90 minutes |
+| `{"period_minutes": 15}` | `00 01 88 0E` | Minutes between regular reports |
+| `{"link": "receiver"}` | `02` | Go back to the home receiver |
+
+On LoRaWAN, reports are limited to about 30 seconds of sending a day. Warnings may pass that limit a few times, but after many starts and stops a report can be late.
+
+## Limits and cautions
+
+- **Not a protection device.** Reports can get lost and batteries run down. It cannot stop the pump.
+- **Current range.** About 0.3 to 25 A, measured to within a few percent at best. That suits home pumps from about 0.25 to 3 HP. Above that, use a larger clamp and change `CLAMP_MA_PER_MV` in `config.h`.
+- **A power cut looks like a stopped pump.**
+- **Battery life** has not been measured. The estimate is about 4 mAh a day, or roughly three months without sun.
+- **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch stops solar charging above 40 °C, but not charging by USB.
+- **Rain.** The case is meant to shed rain but is not sealed. Keep it upright.
+- **Privacy.** Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
+- **Rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Selling these units would need equipment type approval and safety testing.
+
+## In this repository
+
+| Folder | What is in it |
+|---|---|
+| [`firmware/pump_monitor`](firmware/pump_monitor) | The program. `pump_monitor.ino` and `pump_math.h` are about pumps. `sensor_node.h` and `sensor_link.h` are shared and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
+| [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
+| [`hardware`](hardware) | STL, 3MF and STEP files |
+| [`docs`](docs) | Wiring diagram and pictures |
+| [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+
+## License
+
+[MIT](LICENSE). The program uses [RadioLib](https://github.com/jgromes/RadioLib), which has the MIT license too.
