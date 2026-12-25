@@ -45,7 +45,7 @@ part "Wall shelf" {
 
   // Four screws into the wall
   wall_screws = hole(body.side(edge[2]), at: [[-15 mm, 0, -25 mm], [15 mm, 0, -25 mm], [15 mm, 0, -50 mm], [-15 mm, 0, -50 mm]], d: 4.5 mm)
-  // Slots for hose clamps or cable ties up to 9 mm wide, to strap it to a pole
+  // Slots for straps up to 9 mm wide, as a second hold beside the screws. Straps alone could let it twist round a pole
   sketch strap_plan on body.side(edge[2]) {
     straps = repeat(rect(3.5 mm, 10 mm, corner: 1 mm), at: [[-24.5 mm, -25 mm], [24.5 mm, -25 mm], [-24.5 mm, -50 mm], [24.5 mm, -50 mm]])
   }

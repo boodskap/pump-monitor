@@ -83,12 +83,12 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 |---|---|---|
 | `base`, `hood`, `tray`, `sunshade`, `wire_sleeve` | 1 each | The housing, shared with our other sensors |
 | `spacer_print_4` | 4 | Air gap under the sunshade, print solid |
-| `wall_shelf` | 1 | Holds the unit on a wall or a pole, with the panel facing the sky. Print it at 40% infill |
-| `flat_bracket_optional` | 1 | In place of the shelf on a level surface. It is 8 mm thick, so fix the unit to it with four M2.5 × 14 mm countersunk screws |
+| `wall_shelf` | 1 | Holds the unit on a wall, with the panel facing the sky. Print it at 40% infill |
+| `flat_bracket_optional` | 1 | In place of the shelf, screwed to a flat surface. It is 8 mm thick, so fix the unit to it with four M2.5 × 14 mm countersunk screws |
 
 Use ASA, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30 to 40% infill.
 
-**Strength is only simulated.** In a simulation at 60 °C, a typical ASA print held a brief 100 N push or pull on the case (about 10 kg) with a margin of at least 2: 2.5 for the wall shelf and 2.1 for the flat bracket. A poorly bonded print of either could break at less than 100 N. No print was tested, and the simulation leaves out the screws, wall plugs and straps. Don't mount the unit where it could fall on someone, and don't use it as a handle.
+**Strength is only simulated.** In a simulation at 60 °C, a typical ASA print held a brief 100 N push or pull on the case (about 10 kg) with a margin of at least 2: 2.5 for the wall shelf and 2.1 for the flat bracket. A poorly bonded print of either could break at less than 100 N. No print was tested, and the simulation is for a unit screwed to a flat wall. It leaves out the screws and wall plugs. In the same kind of simulation, the flat bracket held only by bands round a pipe failed when it was twisted. Don't mount the unit where it could fall on someone, and don't use it as a handle.
 
 > **Printed a shelf or bracket from files downloaded before 25 December 2026, 22:00 India time?** Do not use it. The first shelf had only two wall screws and thin sides, and the first flat bracket was 5 mm thick. Both were too weak in a simulation.
 
@@ -136,7 +136,7 @@ Do steps 1 to 6 on the table, away from the mains.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
 6. **Check the battery's plus and minus with a meter** against the plug's other half before you plug it in. JST plugs are sold with either wire order, and the wrong one can destroy the board or overheat the cell. Then plug it in and close the hood with four screws. Check that the receiver hears it.
-7. Lead the clamp's cable through the shelf and screw the unit onto it from below, with the four **M2.5 × 14 mm** countersunk screws and the short arm of a 1.5 mm hex key. Then fix the shelf to a sunny wall near the switch box, with four 4 mm screws and a long screwdriver, or with hose clamps through its slots. The clamp's lead is about 1 m long. If the sun is further away, lengthen it by up to about 5 m with a twisted pair or shielded cable, joined inside its own small insulated box and kept apart from mains cables.
+7. Lead the clamp's cable through the shelf and screw the unit onto it from below, with the four **M2.5 × 14 mm** countersunk screws and the short arm of a 1.5 mm hex key. Then fix the shelf to a sunny wall near the switch box, with four 4 mm screws and a long screwdriver. Do not hang the shelf or the flat bracket by straps or hose clamps alone: on a round pole they could twist loose or break. Use the slots only for a second hold beside the screws. For a pole, first fix a flat board firmly to it, and screw the shelf to the board. The clamp's lead is about 1 m long. If the sun is further away, lengthen it by up to about 5 m with a twisted pair or shielded cable, joined inside its own small insulated box and kept apart from mains cables.
 8. Tie the lead to the slots at the foot of the shelf. Let it hang in a loop first, so that rain drips off.
 9. **Electrician:** with the supply off and tested, close the clamp around **one** insulated live wire that feeds the pump. It goes on the supply side of the starter or capacitor box, so that all of the motor's current passes through it. Around live and neutral together it reads nothing. On a three-phase pump, any one phase will do.
 
