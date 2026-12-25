@@ -47,6 +47,10 @@ static const sensorlink::Item PRODUCT_SETTINGS[] = {
 constexpr float CLAMP_MA_PER_MV = 30.0f;
 // How often the motor's wire goes through the clamp.
 constexpr uint8_t CLAMP_TURNS = 1;
+// The clamp's signal rides on half of the 3.3 V supply. Further off than this, the wiring is wrong
+// (such as a D0 pin that was not cut) and the monitor reports a fault instead of a current.
+constexpr uint32_t MIDDLE_MIN_MV = 1400;
+constexpr uint32_t MIDDLE_MAX_MV = 1900;
 constexpr uint32_t RUNNING_MA = 300;   // above this the motor counts as on
 #define SLEEP_STEP_MS 10000            // how often to look at the current
 

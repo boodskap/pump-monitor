@@ -108,12 +108,22 @@ Also as [a PDF](docs/wiring_diagram.pdf) for printing.
 | XIAO 3V3 | Midpoint, through 470 kΩ |
 | Midpoint | GND, through the other 470 kΩ, with the 1 µF capacitor beside it |
 | Midpoint | Screw terminal, first pin |
-| Screw terminal, second pin | XIAO D0, through 10 kΩ |
+| Screw terminal, second pin | XIAO D0, through 10 kΩ. **Cut this pin first**, see below |
 | Clamp's two signal wires | Screw terminal, either way round |
 
 Cut the 3.5 mm plug off the clamp's lead, so that no metal can be touched outside the case. Before you cut, find the two signal wires with a meter: they go to the plug's tip and sleeve.
 
 The radio uses D1 to D5 and D8 to D10. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
+
+### Cut pin D0 before you join the two boards
+
+The Wio-SX1262 radio board has a 10 kΩ resistor from D0 to 3V3, and a small button from D0 to GND. If the XIAO's D0 pin enters the radio board, the clamp's signal is pulled up to the supply and **the current reads wrong**. So do this first:
+
+1. With the XIAO's USB socket at the top, D0 is the first pin on the left. Cut that pin off flush with its black strip, so that it cannot enter the radio board. If the pin strip is not soldered yet, pull that one pin out instead.
+2. Solder the wire from the 10 kΩ resistor to D0 on the XIAO itself.
+3. Join the boards. With no battery, no USB and no clamp connected, measure between D0 and 3V3 with a meter. It must **not** show about 10 kΩ.
+
+If this goes wrong, the monitor is meant to notice: it reports `sensor_fault` in place of the pump's readings. This has been tested on a computer only.
 
 ## Loading the firmware
 
@@ -124,18 +134,18 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/pump_monitor/config.h) to the ones in your receiver. The key in this repository is public, so do not use it, and do not publish yours.
 4. Open `firmware/pump_monitor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
 
-The receiver must run the program of 25 December 2026 or later, which knows the pump's readings.
+Use the latest program on the receiver too, so that it knows the pump's readings and the fault warning.
 
 ## Assembly and mounting
 
 Do steps 1 to 6 on the table, away from the mains.
 
-1. Finish all the soldering before the battery goes into the case. If you have to change the plug on the cell, cut and join one wire at a time, so that the two never touch.
+1. [Cut pin D0 and check it with a meter](#cut-pin-d0-before-you-join-the-two-boards). Finish all the soldering before the battery goes into the case. If you have to change the plug on the cell, cut and join one wire at a time, so that the two never touch.
 2. Bring the clamp's lead up through the base and tie a knot or a cable tie inside it, so that a pull does not reach the terminal. Seal the hole with silicone. Strap the clamp board and the radio to the tray.
 3. Tape the battery to the base with the heat switch touching it, and leave it unplugged. Screw the tray over them with the three **14 mm** screws. Shorter ones barely grip, and the boards could shift onto the battery. Then put the clamp's two wires in the screw terminal.
 4. Stick the LoRa antenna flat inside the hood's long wall.
 5. Screw the sunshade to the hood, bond in the panel, and seal its edge, the wire sleeve and the screws.
-6. **Check the battery's plus and minus with a meter** against the plug's other half before you plug it in. JST plugs are sold with either wire order, and the wrong one can destroy the board or overheat the cell. Then plug it in and close the hood with four screws. Check that the receiver hears it.
+6. **Check the battery's plus and minus with a meter** against the plug's other half before you plug it in. JST plugs are sold with either wire order, and the wrong one can destroy the board or overheat the cell. Then plug it in and close the hood with four screws. Check that the receiver hears it and does not show **Sensor needs checking**.
 7. Lead the clamp's cable through the shelf and screw the unit onto it from below, with the four **M2.5 × 14 mm** countersunk screws and the short arm of a 1.5 mm hex key. Then fix the shelf to a sunny wall near the switch box, with four 4 mm screws and a long screwdriver. Do not hang the shelf or the flat bracket by straps or hose clamps alone: on a round pole they could twist loose or break. Use the slots only for a second hold beside the screws. For a pole, first fix a flat board firmly to it, and screw the shelf to the board. The clamp's lead is about 1 m long. If the sun is further away, lengthen it by up to about 5 m with a twisted pair or shielded cable, joined inside its own small insulated box and kept apart from mains cables.
 8. Tie the lead to the slots at the foot of the shelf. Let it hang in a loop first, so that rain drips off.
 9. **Electrician:** with the supply off and tested, close the clamp around **one** insulated live wire that feeds the pump. It goes on the supply side of the starter or capacitor box, so that all of the motor's current passes through it. Around live and neutral together it reads nothing. On a three-phase pump, any one phase will do.
@@ -160,11 +170,12 @@ It reports:
 | `running` | The motor is on, above 0.3 A |
 | `running_dry` | Below the dry limit for 20 seconds, not counting the first 30 seconds of a run |
 | `left_on` | On for longer than allowed |
+| `sensor_fault` | The clamp's wiring is wrong or broken: the steady voltage it rides on is not near half of the supply. The pump's readings are left out until it is good again. It cannot notice every fault, such as a clamp that is not closed or a loose clamp wire |
 | `current_ma` | Current in mA, or 0 when off |
 | `run_time_min` | Length of this run, or of the last one |
 | `battery_mv`, `charging`, `battery_low` | Its battery |
 
-The receiver shows both warnings on its display and web page. For a message on your phone, send the readings on to Boodskap and make a rule there.
+The receiver shows the warnings on its display and web page. For a message on your phone, send the readings on to Boodskap and make a rule there.
 
 ### How sure is the dry warning?
 
@@ -203,7 +214,7 @@ On LoRaWAN, reports are limited to about 30 seconds of sending a day. Warnings m
 - **Not a protection device.** Reports can get lost and batteries run down. It cannot stop the pump.
 - **Current range.** About 0.3 to 25 A, measured to within a few percent at best. That suits home pumps from about 0.25 to 3 HP. Above that, use a larger clamp and change `CLAMP_MA_PER_MV` in `config.h`.
 - **A power cut looks like a stopped pump.**
-- **Battery life** has not been measured. The estimate is about 4 mAh a day, or roughly three months without sun.
+- **Battery life** has not been measured. The estimate is about 4 mAh a day, or roughly three months without sun, with pin D0 cut as described.
 - **Battery.** Do not use a swollen, dented or unprotected cell. The heat switch stops solar charging above 40 °C, but not charging by USB.
 - **Dark pump rooms.** The panel needs daylight. Without it, expect to charge by USB about every three months, with the pump's supply off.
 - **Rain.** The case is meant to shed rain but is not sealed. Keep it upright.

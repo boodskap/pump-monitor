@@ -1,13 +1,14 @@
 // Runs on a computer: tests/run.sh
 #include <cstdio>
 #include <cstdlib>
+#include <initializer_list>
 #include "../firmware/pump_monitor/pump_math.h"
 
 static int failures = 0;
 #define CHECK(x) do { if (!(x)) { std::printf("FAILED line %d: %s\n", __LINE__, #x); failures++; } } while (0)
 
 // What the clamp gives for a current, as the chip reads it: 200 readings in 100 ms
-static uint32_t measured(double amps, double hz, double phase, double middle = 2253) {
+static pump::RmsMeter readings(double amps, double hz, double phase, double middle = 2253) {
   const double maPerStep = 3000.0 / 4096 * 30;
   pump::RmsMeter meter;
   for (int i = 0; i < 200; i++) {
@@ -15,7 +16,10 @@ static uint32_t measured(double amps, double hz, double phase, double middle = 2
     v = v < 0 ? 0 : (v > 4095 ? 4095 : v);
     meter.add(static_cast<uint16_t>(v + 0.5));
   }
-  return meter.milliamps(static_cast<float>(maPerStep));
+  return meter;
+}
+static uint32_t measured(double amps, double hz, double phase, double middle = 2253) {
+  return readings(amps, hz, phase, middle).milliamps(3000.0f / 4096 * 30);
 }
 static bool near(uint32_t a, uint32_t b, uint32_t by) { return a + by >= b && a <= b + by; }
 
@@ -84,9 +88,36 @@ static void testWatch() {
   CHECK(run(w, t, 10, 3000, l) == 1 && !w.leftOn() && w.running());
 }
 
+static void testTrust() {
+  const uint32_t low = 1400 * 4096 / 3000, high = 1900 * 4096 / 3000;
+  auto told = [&](pump::Trust& t, double amps, double middle) { return t.look(readings(amps, 50, 0.3, middle).middle(), low, high); };
+
+  // Good wiring says nothing, also with a strong current and with 5% resistors
+  pump::Trust t;
+  for (double amps : {0.0, 5.0, 25.0, 60.0, 200.0}) CHECK(!told(t, amps, 2253) && t.good() && !t.fault());
+  for (double middle : {2253 * 0.95, 2253 * 1.05}) CHECK(!told(t, 5, middle) && t.good());
+
+  // Pin D0 not cut: 10 k to 3.3 V on the pin, 10 k in series, 470 k + 470 k at the middle
+  const double up = 1 / 20e3 + 1 / 470e3, mid = 3.3 * up / (up + 1 / 470e3), pin = (3.3 + mid) / 2;
+  CHECK(pin > 3.0);  // so the chip only reads its highest value, and the current as nearly nothing
+  pump::Trust uncut;
+  CHECK(told(uncut, 5, pin / 3.0 * 4096) && uncut.fault());  // told at the first look
+  CHECK(!told(uncut, 0, pin / 3.0 * 4096) && uncut.fault());  // and only once
+
+  // The button on the radio board held down, or a broken wire: three looks, then a fault
+  CHECK(!told(t, 0, 0) && !t.good() && !told(t, 0, 0) && !t.fault());
+  CHECK(told(t, 0, 0) && t.fault());
+  // One good look does not clear it, three do
+  CHECK(!told(t, 0, 2253) && !told(t, 0, 0) && !told(t, 0, 2253) && !told(t, 0, 2253) && t.fault());
+  CHECK(told(t, 0, 2253) && !t.fault() && t.good());
+  // A single bad look is no fault
+  CHECK(!told(t, 0, 0) && !told(t, 0, 2253) && !told(t, 0, 0) && !told(t, 0, 0) && !told(t, 0, 2253) && !t.fault());
+}
+
 int main() {
   testCurrent();
   testWatch();
+  testTrust();
   std::printf(failures ? "%d checks failed\n" : "Pump logic: all checks passed\n", failures);
   return failures ? EXIT_FAILURE : EXIT_SUCCESS;
 }

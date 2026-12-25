@@ -23,10 +23,39 @@ class RmsMeter {
     const double variance = static_cast<double>(squares_) / count_ - mean * mean;
     return variance <= 0 ? 0 : static_cast<uint32_t>(sqrt(variance) * maPerStep + 0.5);
   }
+  // The steady voltage that the signal rides on, in steps of the reading
+  uint32_t middle() const { return count_ ? static_cast<uint32_t>(sum_ / count_) : 0; }
 
  private:
   uint64_t sum_ = 0, squares_ = 0;
   uint32_t count_ = 0;
+};
+
+// Tells whether the clamp's readings can be trusted. The steady voltage must be near half of the
+// supply. When it is not, a wire is wrong or loose and a running pump could read as stopped.
+class Trust {
+ public:
+  // Returns true if there is something new to tell. The first look counts at once. After that it
+  // takes three in a row to change, because the inrush of a starting motor can upset one look.
+  bool look(uint32_t middle, uint32_t lowest, uint32_t highest) {
+    good_ = middle >= lowest && middle <= highest;
+    if (good_ != fault_) {
+      opposite_ = 0;
+      first_ = false;
+      return false;
+    }
+    if (!first_ && ++opposite_ < 3) return false;
+    first_ = false;
+    opposite_ = 0;
+    fault_ = !good_;
+    return true;
+  }
+  bool good() const { return good_; }  // this look
+  bool fault() const { return fault_; }
+
+ private:
+  bool good_ = false, fault_ = false, first_ = true;
+  uint8_t opposite_ = 0;
 };
 
 struct Limits {
