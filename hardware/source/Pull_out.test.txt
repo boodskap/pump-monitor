@@ -1,6 +1,6 @@
 {
  "title": "Hard pull outward",
- "format": "4.156",
+ "format": "5.158",
  "target": 2,
  "body": "shelf",
  "inputs": [
@@ -12,7 +12,7 @@
  "madeFor": {
   "loads": "source=d1smj7622166136261;axis=z;parts=106di,1,0 5gjkq,1,1 acm94,1,0 ddtuj,1,0 f15ex,1,0 i603r,1,0 ojxsz,1,1 rvfg0,1,1 st2mn,1,0 stak5,1,0 uojy0,5,0;5gjkq:contact=-37,37,-37,37 -55.1,0,-55.1,-9.4 -64,0,-6.6,0;ojxsz:contact=-37,37,-37,37 -55.1,0,-55.1,-8.9 -64,0,-9.6,0;rvfg0:contact=-37,37,-34.3,34.3 -55.1,0,-54.5,-13.1 -64,0,0,0;shelf.tilt @ shelf.tilt:deg1:10 @ shelf.tilt=10;shelf.gap @ shelf.gap:mm1:9 @ shelf.gap=9;hood.top @ hood.top:mm1:38.4 @ hood.top=38.4;5gjkq:layout=3400,0,0,-35.1,14.8,74,55.1,64;#=wxzdh5",
   "strength": "formed=",
-  "answer": "source=d1smj7622166136261;axis=z;solid=3898708581;strength=2830804090;up=[0,0,1];asked=4155997791;seconds=16",
+  "answer": "source=d1smj7622166136261;axis=z;solid=3898708581;strength=2206768620;up=[0,0,1];asked=1247656434;seconds=21",
   "edges": "102zzpv=x 0~0 -16.4~16.4 middle min0:-5 max0:5,y -38.2~-38.2 -48.65~-13.04 near min0:-36.44 min:-48.65,z 31.9~31.9 -16.16~-2.54 near max:-2.54 max:-2.54|lead_hole hole [0,-0.17,0.98] from [-5,-36.44,-15.29] to [5,-25.03,-4.69] 0t7z-lpm3-233-@00yu"
  },
  "partBox": [
@@ -21,14 +21,8 @@
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
- "duration": 0,
- "allowances": [
-  {
-   "name": "at 60 °C in the sun",
-   "strength": 0.6,
-   "stiffness": 0.7
-  }
- ],
+ "loadDuration": 0,
+ "temperature": "60 °C",
  "clamps": [
   {
    "name": "Screw 1",
@@ -64,7 +58,7 @@
  ],
  "forces": [
   {
-   "name": "Pull on the case",
+   "name": "Push on the case",
    "faces": [
     "mount hole [0,0.17,-0.98] from [-16.4,-48.65,-16.16] to [-13.6,-44.55,-8.09] 0t7z-lbb2-205-hx82-zw98-@4njq",
     "mount hole [0,0.17,-0.98] from [-16.4,-17.14,-10.6] to [-13.6,-13.04,-2.54] 0t7z-kr0e-205-vj8f-0ce7-@fg5r",

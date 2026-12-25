@@ -88,7 +88,9 @@ The STL files in [`hardware/stl`](hardware/stl) are already turned the right way
 
 Use ASA, a 0.4 mm nozzle, 0.2 mm layers, 4 walls and 30 to 40% infill.
 
-In a simulation, the wall shelf held a brief 100 N pull or push on the unit (about 10 kg) in a typical ASA print at 60 °C, with a margin of a little over 2. A poorly bonded print could break at less than 100 N. This is an estimate and not a test of a real print, and it leaves out the wall screws and plugs.
+**Strength is only simulated.** In a simulation at 60 °C, a typical ASA print held a brief 100 N push or pull on the case (about 10 kg) with a margin of at least 2: 2.5 for the wall shelf and 2.1 for the flat bracket. A poorly bonded print of either could break at less than 100 N. No print was tested, and the simulation leaves out the screws, wall plugs and straps. Don't mount the unit where it could fall on someone, and don't use it as a handle.
+
+> **Printed a shelf or bracket from files downloaded before 25 December 2026, 22:00 India time?** Do not use it. The first shelf had only two wall screws and thin sides, and the first flat bracket was 5 mm thick. Both were too weak in a simulation.
 
 ## Wiring
 
