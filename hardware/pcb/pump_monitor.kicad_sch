@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "0dba82ec-db1f-5a67-877c-746159fa8dbc") (paper "A3")
-(title_block (title "Pump monitor board") (date "2026-12-25") (rev "0.1") (company "Boodskap, MIT licence") (comment 1 "Untested prototype"))
+(title_block (title "Pump monitor board") (date "2026-12-25") (rev "0.2") (company "Boodskap, MIT licence") (comment 1 "Untested prototype"))
 (lib_symbols (symbol "boodskap:XIAO_nRF52840"
     (exclude_from_sim no)
     (in_bom yes)
@@ -1517,6 +1517,339 @@
             (font
               (size 1.27 1.27))))))
     (embedded_fonts no))
+(symbol "Power_Protection:USBLC6-2SC6"
+    (pin_names
+      (hide yes))
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (property "Reference" "U"
+      (at 0.635 5.715 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "USBLC6-2SC6"
+      (at 0.635 3.81 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+      (at 1.27 -6.35 0)
+      (effects
+        (font
+          (size 1.27 1.27)
+          (italic yes))
+        (justify left)
+        (hide yes)))
+    (property "Datasheet" "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+      (at 1.27 -8.255 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)
+        (hide yes)))
+    (property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "ki_keywords" "usb ethernet video"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "ki_fp_filters" "SOT?23*"
+      (at 0 0 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (symbol "USBLC6-2SC6_0_0"
+      (circle
+        (center -1.524 0)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center -0.508 2.032)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center -0.508 -4.572)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 0.508 2.032)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 0.508 -4.572)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none)))
+      (circle
+        (center 1.524 -2.54)
+        (radius 0.0001)
+        (stroke
+          (width 0.508)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "USBLC6-2SC6_0_1"
+      (polyline
+        (pts
+          (xy -2.54 0)
+          (xy 2.54 0))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.54 -2.54)
+          (xy 2.54 -2.54))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.032 0.508)
+          (xy -1.016 0.508)
+          (xy -1.524 1.524)
+          (xy -2.032 0.508))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -2.032 -3.048)
+          (xy -1.016 -3.048))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -1.016 1.524)
+          (xy -2.032 1.524))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -1.016 -4.064)
+          (xy -2.032 -4.064)
+          (xy -1.524 -3.048)
+          (xy -1.016 -4.064))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy -0.508 -1.143)
+          (xy -0.508 -0.762)
+          (xy 0.508 -0.762))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0 2.54)
+          (xy -0.508 2.032)
+          (xy 0.508 2.032)
+          (xy 0 1.524)
+          (xy 0 -4.064)
+          (xy -0.508 -4.572)
+          (xy 0.508 -4.572)
+          (xy 0 -5.08))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0.508 -1.778)
+          (xy -0.508 -1.778)
+          (xy 0 -0.762)
+          (xy 0.508 -1.778))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 1.016 1.524)
+          (xy 2.032 1.524))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 1.016 -3.048)
+          (xy 2.032 -3.048))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 2.032 0.508)
+          (xy 1.016 0.508)
+          (xy 1.524 1.524)
+          (xy 2.032 0.508))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 2.032 -4.064)
+          (xy 1.016 -4.064)
+          (xy 1.524 -3.048)
+          (xy 2.032 -4.064))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none))))
+    (symbol "USBLC6-2SC6_1_1"
+      (rectangle
+        (start -2.54 2.794)
+        (end 2.54 -5.334)
+        (stroke
+          (width 0.254)
+          (type default))
+        (fill
+          (type background)))
+      (polyline
+        (pts
+          (xy -0.508 2.032)
+          (xy -1.524 2.032)
+          (xy -1.524 -4.572)
+          (xy -0.508 -4.572))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (polyline
+        (pts
+          (xy 0.508 -4.572)
+          (xy 1.524 -4.572)
+          (xy 1.524 2.032)
+          (xy 0.508 2.032))
+        (stroke
+          (width 0)
+          (type default))
+        (fill
+          (type none)))
+      (pin passive line
+        (at -5.08 0 0)
+        (length 2.54)
+        (name "I/O1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "1"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at -5.08 -2.54 0)
+        (length 2.54)
+        (name "I/O2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "3"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 0 5.08 270)
+        (length 2.54)
+        (name "VBUS"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "5"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 0 -7.62 90)
+        (length 2.54)
+        (name "GND"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "2"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 5.08 0 180)
+        (length 2.54)
+        (name "I/O1"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "6"
+          (effects
+            (font
+              (size 1.27 1.27)))))
+      (pin passive line
+        (at 5.08 -2.54 180)
+        (length 2.54)
+        (name "I/O2"
+          (effects
+            (font
+              (size 1.27 1.27))))
+        (number "4"
+          (effects
+            (font
+              (size 1.27 1.27))))))
+    (embedded_fonts no))
 (symbol "power:PWR_FLAG"
     (power)
     (pin_numbers
@@ -1828,7 +2161,7 @@
 (label "+5V" (at 123.19 96.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e9ca3e62-c35a-5030-a3be-9da25941d458"))
 (wire (pts (xy 133.35 96.52) (xy 135.89 96.52)) (stroke (width 0) (type default)) (uuid "90c39a8d-ba69-5f9d-b22e-2cdb582f9590"))
 (label "SOLAR" (at 135.89 96.52 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d24c4aa3-dbb3-583a-ad44-a08275e7d8e5"))
-(rectangle (start 157.48 83.82) (end 246.38 139.70) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "9534d537-7727-5e38-8899-34d9328fd71c"))
+(rectangle (start 157.48 83.82) (end 294.64 139.70) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "9534d537-7727-5e38-8899-34d9328fd71c"))
 (text "Current clamp, held at half of the supply" (exclude_from_sim no) (at 158.98 82.82 0) (effects (font (size 1.8 1.8)) (justify left bottom)) (uuid "55cb6acf-4966-5520-86a7-fa51017cb6ca"))
 (symbol (lib_id "Connector_Generic:Conn_01x04") (at 185.42 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9757ad76-136b-5f61-a9e8-dc30e8e40535")
   (property "Reference" "J4" (at 185.42 105.22 0) (effects (font (size 1.27 1.27))))
@@ -1844,77 +2177,100 @@
 (no_connect (at 180.34 114.30) (uuid "d843f1cc-5a49-5c14-9ea8-f98430b13f06"))
 (wire (pts (xy 180.34 116.84) (xy 177.80 116.84)) (stroke (width 0) (type default)) (uuid "f95e7178-b431-5c19-ad0e-2d9b1ed10968"))
 (label "CLAMP_MID" (at 177.80 116.84 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "082bbedc-2ee8-557c-95be-f4c8b172426c"))
-(symbol (lib_id "Device:R") (at 193.04 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2bf45eda-796a-5ecc-9006-5ba185049efe")
-  (property "Reference" "R2" (at 198.64 110.16 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "470k" (at 200.24 112.96 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 193.04 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 193.04 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Resistor 470k, 0805" (at 193.04 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "470k 1% 0805" (at 193.04 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "R2") (unit 1)))))
-(wire (pts (xy 193.04 107.95) (xy 193.04 105.41)) (stroke (width 0) (type default)) (uuid "e68a8a6d-36ab-56ca-bc7d-d7f6ea8d5ad3"))
-(symbol (lib_id "power:+3V3") (at 193.04 105.41 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3cd24163-6d13-50f2-b9dd-941a2e3ca1db")
-  (property "Reference" "#PWR014" (at 193.04 100.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "+3V3" (at 193.04 101.21 0) (effects (font (size 1.27 1.27))))
+(symbol (lib_id "Power_Protection:USBLC6-2SC6") (at 210.82 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3cf114fa-b933-5149-bc7b-fa3c38f53508")
+  (property "Reference" "U3" (at 210.82 102.68 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "USBLC6-2SC6" (at 210.82 123.78 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 210.82 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 210.82 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Protection against static and surges for two wires, SOT-23-6" (at 210.82 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "USBLC6-2SC6" (at 210.82 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "U3") (unit 1)))))
+(wire (pts (xy 205.74 111.76) (xy 203.20 111.76)) (stroke (width 0) (type default)) (uuid "14e2562f-d0ff-5691-9ce7-da68226caf93"))
+(label "CLAMP_SIG" (at 203.20 111.76 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f68e4540-c2aa-5b8f-a9d4-70b465a16027"))
+(wire (pts (xy 205.74 114.30) (xy 203.20 114.30)) (stroke (width 0) (type default)) (uuid "dd7322c4-78f1-594c-84a7-2ab3a4d52f79"))
+(label "CLAMP_MID" (at 203.20 114.30 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "caf5060a-f5d1-5f51-b11c-94c1a5958549"))
+(no_connect (at 210.82 106.68) (uuid "bd757f0e-dfb7-50fa-9bd2-0dfdb1aa7b59"))
+(wire (pts (xy 210.82 119.38) (xy 210.82 121.92)) (stroke (width 0) (type default)) (uuid "8b3e6aaa-b491-583b-b4d3-95cd5a21543b"))
+(symbol (lib_id "power:GND") (at 210.82 121.92 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3cd24163-6d13-50f2-b9dd-941a2e3ca1db")
+  (property "Reference" "#PWR014" (at 210.82 116.92 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 210.82 126.12 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "#PWR014") (unit 1)))))
-(wire (pts (xy 193.04 115.57) (xy 193.04 118.11)) (stroke (width 0) (type default)) (uuid "15bc8cae-448f-50ea-a606-51927f371691"))
-(label "CLAMP_MID" (at 193.04 118.11 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2394b72a-c7f8-5ef4-9c5e-b69bda3665ed"))
-(symbol (lib_id "Device:R") (at 208.28 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a22a4a16-72a0-5a7a-8146-f0b3419e03aa")
-  (property "Reference" "R3" (at 213.88 110.16 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "470k" (at 215.48 112.96 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 208.28 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 208.28 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Resistor 470k, 0805" (at 208.28 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "470k 1% 0805" (at 208.28 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "R3") (unit 1)))))
-(wire (pts (xy 208.28 107.95) (xy 208.28 105.41)) (stroke (width 0) (type default)) (uuid "b5baac2a-4ba7-50eb-95d0-cb0ff815220a"))
-(label "CLAMP_MID" (at 208.28 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9aa12232-298d-522e-a85f-de4fe981becc"))
-(wire (pts (xy 208.28 115.57) (xy 208.28 118.11)) (stroke (width 0) (type default)) (uuid "31a96366-4d23-5d7e-8dd1-b07ba18f4084"))
-(symbol (lib_id "power:GND") (at 208.28 118.11 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "a856109d-946a-5b7f-b380-976e744fdc00")
-  (property "Reference" "#PWR015" (at 208.28 113.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "GND" (at 208.28 122.31 0) (effects (font (size 1.27 1.27))))
+(wire (pts (xy 215.90 111.76) (xy 218.44 111.76)) (stroke (width 0) (type default)) (uuid "0ec5dc29-bf8b-57b4-be88-4e160a2463ee"))
+(label "CLAMP_SIG" (at 218.44 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c745f50d-1c02-53e2-aab7-1403d3e03ec9"))
+(wire (pts (xy 215.90 114.30) (xy 218.44 114.30)) (stroke (width 0) (type default)) (uuid "3e6eda47-358d-5dd4-8810-3a5100f3b463"))
+(label "CLAMP_MID" (at 218.44 114.30 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "43d7bd96-911d-5504-8f35-dac49c7aff84"))
+(symbol (lib_id "Device:R") (at 238.76 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2bf45eda-796a-5ecc-9006-5ba185049efe")
+  (property "Reference" "R2" (at 244.36 110.16 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "470k" (at 245.96 112.96 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 238.76 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 238.76 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Resistor 470k, 0805" (at 238.76 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "470k 1% 0805" (at 238.76 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "R2") (unit 1)))))
+(wire (pts (xy 238.76 107.95) (xy 238.76 105.41)) (stroke (width 0) (type default)) (uuid "4e120b8f-6e45-5cfe-a59e-14580f9f0e2e"))
+(symbol (lib_id "power:+3V3") (at 238.76 105.41 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "a856109d-946a-5b7f-b380-976e744fdc00")
+  (property "Reference" "#PWR015" (at 238.76 100.41 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "+3V3" (at 238.76 101.21 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "#PWR015") (unit 1)))))
-(symbol (lib_id "Device:C") (at 220.98 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3f3a7266-4f6f-523d-b3ae-3567563e05cd")
-  (property "Reference" "C3" (at 226.58 110.16 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "1uF" (at 227.78 112.96 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 220.98 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 220.98 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Ceramic capacitor 1uF, X7R 16 V, 0805" (at 220.98 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "1uF X7R 16 V 0805" (at 220.98 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "C3") (unit 1)))))
-(wire (pts (xy 220.98 107.95) (xy 220.98 105.41)) (stroke (width 0) (type default)) (uuid "09e73b69-eece-5fcf-bb41-e79a94470fbe"))
-(label "CLAMP_MID" (at 220.98 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a7a0490a-777c-5c6a-997e-0556b58dc45a"))
-(wire (pts (xy 220.98 115.57) (xy 220.98 118.11)) (stroke (width 0) (type default)) (uuid "c5e8bcaa-c3e0-5444-85ae-8ab2d87d8f04"))
-(symbol (lib_id "power:GND") (at 220.98 118.11 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3ee08873-615e-55d0-ab08-3efc12b7d393")
-  (property "Reference" "#PWR016" (at 220.98 113.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Value" "GND" (at 220.98 122.31 0) (effects (font (size 1.27 1.27))))
+(wire (pts (xy 238.76 115.57) (xy 238.76 118.11)) (stroke (width 0) (type default)) (uuid "dcbde680-5e83-5def-90c7-ec1668dbb8ca"))
+(label "CLAMP_MID" (at 238.76 118.11 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ef93f1e9-7994-5744-8e78-d419166035e6"))
+(symbol (lib_id "Device:R") (at 254.00 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a22a4a16-72a0-5a7a-8146-f0b3419e03aa")
+  (property "Reference" "R3" (at 259.60 110.16 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "470k" (at 261.20 112.96 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 254.00 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 254.00 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Resistor 470k, 0805" (at 254.00 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "470k 1% 0805" (at 254.00 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "R3") (unit 1)))))
+(wire (pts (xy 254.00 107.95) (xy 254.00 105.41)) (stroke (width 0) (type default)) (uuid "b386b07d-45a5-57f0-837a-5d13cd0e3645"))
+(label "CLAMP_MID" (at 254.00 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4ddab2da-1bf9-5e6b-bb22-4ddd2f81e20b"))
+(wire (pts (xy 254.00 115.57) (xy 254.00 118.11)) (stroke (width 0) (type default)) (uuid "afacc3a9-9ba7-571e-b3aa-c53533474073"))
+(symbol (lib_id "power:GND") (at 254.00 118.11 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3ee08873-615e-55d0-ab08-3efc12b7d393")
+  (property "Reference" "#PWR016" (at 254.00 113.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 254.00 122.31 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "#PWR016") (unit 1)))))
-(symbol (lib_id "Device:R") (at 233.68 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "00b9a134-cba7-5e73-8f01-50003dad7102")
-  (property "Reference" "R4" (at 239.28 110.16 0) (effects (font (size 1.27 1.27))))
-  (property "Value" "10k" (at 240.48 112.96 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 233.68 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Datasheet" "" (at 233.68 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "Description" "Resistor 10k, 0805" (at 233.68 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
-  (property "MPN" "10k 1% 0805" (at 233.68 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol (lib_id "Device:C") (at 266.70 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3f3a7266-4f6f-523d-b3ae-3567563e05cd")
+  (property "Reference" "C3" (at 272.30 110.16 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "1uF" (at 273.50 112.96 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 266.70 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 266.70 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Ceramic capacitor 1uF, X7R 16 V, 0805" (at 266.70 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "1uF X7R 16 V 0805" (at 266.70 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "C3") (unit 1)))))
+(wire (pts (xy 266.70 107.95) (xy 266.70 105.41)) (stroke (width 0) (type default)) (uuid "eb6f3aaf-ae55-5f68-aa17-2cb2d191f1fb"))
+(label "CLAMP_MID" (at 266.70 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bc4e4b14-5694-5203-b088-d178303dc494"))
+(wire (pts (xy 266.70 115.57) (xy 266.70 118.11)) (stroke (width 0) (type default)) (uuid "2f315164-b954-5b2e-b0ec-38cd78e4c447"))
+(symbol (lib_id "power:GND") (at 266.70 118.11 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "8f134b17-3a9f-59a5-a208-a76d5c98545f")
+  (property "Reference" "#PWR017" (at 266.70 113.11 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Value" "GND" (at 266.70 122.31 0) (effects (font (size 1.27 1.27))))
+  
+  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "#PWR017") (unit 1)))))
+(symbol (lib_id "Device:R") (at 279.40 111.76 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "00b9a134-cba7-5e73-8f01-50003dad7102")
+  (property "Reference" "R4" (at 285.00 110.16 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "10k" (at 286.20 112.96 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 279.40 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "" (at 279.40 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Resistor 10k, 0805" (at 279.40 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "MPN" "10k 1% 0805" (at 279.40 111.76 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "R4") (unit 1)))))
-(wire (pts (xy 233.68 107.95) (xy 233.68 105.41)) (stroke (width 0) (type default)) (uuid "a7378a47-fdb4-5c87-9f33-3a8f899ddc99"))
-(label "CLAMP_SIG" (at 233.68 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "060286b5-c9a5-5891-a2ce-c39986d506eb"))
-(wire (pts (xy 233.68 115.57) (xy 233.68 118.11)) (stroke (width 0) (type default)) (uuid "4e681c25-5946-530d-82eb-820c2a9d48c2"))
-(label "CLAMP_ADC" (at 233.68 118.11 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1e06801f-e0bf-5766-b405-51f988c000ab"))
+(wire (pts (xy 279.40 107.95) (xy 279.40 105.41)) (stroke (width 0) (type default)) (uuid "5c08b964-1c3f-5177-b1da-07a5f369e089"))
+(label "CLAMP_SIG" (at 279.40 105.41 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d480434b-1ebf-5f5d-bfff-e2a59982225a"))
+(wire (pts (xy 279.40 115.57) (xy 279.40 118.11)) (stroke (width 0) (type default)) (uuid "9020eec1-737c-5089-b096-db90726821b3"))
+(label "CLAMP_ADC" (at 279.40 118.11 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "b45b7e32-c18f-5ee0-90d4-59a7d737a9d5"))
 (symbol (lib_id "power:PWR_FLAG") (at 20.32 160.02 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "7bf856f8-3fd8-52f9-addd-96d9adb4ef76")
   (property "Reference" "#FLG01" (at 20.32 155.02 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Value" "PWR_FLAG" (at 20.32 165.02 0) (effects (font (size 1.27 1.27))))
   
   (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "#FLG01") (unit 1)))))
 (wire (pts (xy 20.32 160.02) (xy 20.32 162.56)) (stroke (width 0) (type default)) (uuid "092d585f-18f0-5a75-aa9c-de99f2f53122"))
-(symbol (lib_id "power:GND") (at 20.32 162.56 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "8f134b17-3a9f-59a5-a208-a76d5c98545f")
-  (property "Reference" "#PWR017" (at 20.32 157.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol (lib_id "power:GND") (at 20.32 162.56 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "9fd79d1b-173a-517d-915a-ee8524a2f5e2")
+  (property "Reference" "#PWR018" (at 20.32 157.56 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Value" "GND" (at 20.32 166.76 0) (effects (font (size 1.27 1.27))))
   
-  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "#PWR017") (unit 1)))))
+  (instances (project "pump_monitor" (path "/0dba82ec-db1f-5a67-877c-746159fa8dbc" (reference "#PWR018") (unit 1)))))
 (text "PROTOTYPE. This board has not been made or tested. Someone qualified must review it before it is ordered.\nNo mains voltage on this board.\nPins as in pump_monitor.ino: D0 reads the clamp, which rides on half of the 3.3 V supply. D6 and D7 are free.\nThe clamp is an SCT-013-030, 30 A / 1 V, with its load resistor inside. No mains voltage comes to this board." (exclude_from_sim no) (at 35.32 155.02 0) (effects (font (size 1.8 1.8)) (justify left top)) (uuid "a4cae84c-1850-59d4-b3e0-491270bb34ac"))
 (sheet_instances (path "/" (page "1")))
 (embedded_fonts no))

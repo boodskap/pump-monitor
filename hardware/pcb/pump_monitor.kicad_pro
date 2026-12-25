@@ -308,11 +308,11 @@
       },
       {
         "netclass": "Power",
-        "pattern": "/+5V"
+        "pattern": "+5V"
       },
       {
         "netclass": "Power",
-        "pattern": "+5V"
+        "pattern": "/+5V"
       },
       {
         "netclass": "Power",

@@ -140,6 +140,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 
 It is 52 × 40 mm with two copper layers and fits on the tray, under the hood of 25 December 2026, 23:00 or later. The files are in [`hardware/pcb`](hardware/pcb): the KiCad project, a 3D model, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files, parts list, placement list, [schematic](hardware/pcb/fabrication/pump_monitor_schematic.pdf) and [assembly drawing](hardware/pcb/fabrication/pump_monitor_assembly_drawing.pdf).
 
+**Surge protection.** A chip (U3, USBLC6-2SC6) sits right at the clamp's plug. It is meant to take static and the spikes that distant lightning puts on the cable. It does not help against a direct or near strike, and the hand wiring does not have it.
+
 **Ordering.** Upload `pump_monitor_gerbers.zip`: 2 layers, 1.6 mm thick, lead-free finish. The board maker can fit the small parts. Check the part numbers and the direction of the diodes and the transistor in the maker's preview. The sockets and the two radio boards are soldered by hand.
 
 | Socket | What goes in |
