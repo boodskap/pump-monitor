@@ -170,7 +170,7 @@ The program loads from the Arduino IDE over USB-C. **Fit the antenna before you 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**. In Library Manager, install **RadioLib 8.0.0**.
 3. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/pump_monitor/config.h) to the ones in your receiver. The key in this repository is public, so do not use it, and do not publish yours.
-4. Open `firmware/pump_monitor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly.
+4. Open `firmware/pump_monitor`, choose **Seeed XIAO nRF52840**, and upload. If the port does not appear, press the reset button twice quickly. Do that too when the solar panel is plugged in: to save power the sensor turns its USB part off in the sun, and looks for a computer only every ten minutes. Or unplug the panel first.
 
 Use the latest program on the receiver too, so that it knows the pump's readings and the fault warning.
 
